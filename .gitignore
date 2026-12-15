@@ -1,0 +1,19 @@
+# Environment & Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Local Data & ChromaDB persistence
+data/chroma_db/
+*.sqlite3
+
+# Logs & Scratch
+logs/
+*.log

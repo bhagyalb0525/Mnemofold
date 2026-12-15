@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live_llm: marks tests that make live Gemini API calls (requires GEMINI_API_KEY)",
+]
