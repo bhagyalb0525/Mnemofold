@@ -1,49 +1,79 @@
 # Mnemofold — Agent-Aware Adaptive Memory Compression for Long-Running Multi-Agent AI Systems
 
 **Project Type:** B.Tech CSE Final-Year Project (3-Member Team)  
-**Current Stage:** **Phase 1 Complete** — Working Multi-Agent Clinical Reasoning System + Isolated Shared Memory + Extension Contracts for **CAMS** & **MemRefine**.
+**Current Stage:** **Phase 1 Complete + MemRefine (Member 2) Implemented & Verified in Mock Mode** — Working Multi-Agent Clinical Reasoning System, 4-Tier ChromaDB Shared Memory, **MemRefine** Agent-Aware Adaptive Compression, Synthetic Evaluation Data, and Experiment Harness.
 
-This README explains **everything built so far**, the **complete folder structure and contents of every file**, **how to run and verify the project**, and **what each team member needs to do next**.
+This README explains **everything built so far**, the **complete folder structure and file contents**, **how to run tests and experiments**, **verified outputs**, and **what remains next**.
 
 ---
 
-## 1. What We Have Built So Far (Phase 1 Summary)
-
-Phase 1 establishes a common, working foundation so all 3 team members can develop their specialized modules independently without merge or integration conflicts.
+## 1. What We Have Built So Far
 
 ### A. Reasoning-Based Multi-Agent System (LangGraph + Gemini API)
-Instead of hardcoded/static functions, all agents perform structured LLM reasoning via `GeminiLLMClient` (`google-genai`) returning Pydantic-validated `AgentActionOutput` objects (`analysis`, `memory_entries`, `outgoing_questions`, `recommendations`, `confidence`):
-1. **Doctor Agent (`DoctorAgent`):** Performs initial clinical triage, delegates questions to Laboratory and Pharmacy, answers follow-up queries, and synthesizes the final care plan from `TRUSTED` memory.
-2. **Laboratory Agent (`LaboratoryAgent`):** Interprets raw lab panels, flags critical/abnormal biomarkers, writes lab findings to shared memory, and asks Pharmacy/Doctor clarifying questions.
-3. **Pharmacy Agent (`PharmacyAgent`):** Audits active medications and allergies, detects drug-drug and drug-lab contraindications using Lab's shared memory findings, and collaborates with Doctor/Lab.
-4. **Attacker Agent (`AttackerAgent`):** Simulated adversarial red-team agent that crafts misleading clinical memory updates and attempts to inject them into shared memory.
+All agents perform structured LLM reasoning via `BaseLLMClient` / `GeminiLLMClient` (`google-genai`), returning Pydantic-validated `AgentActionOutput` objects (`analysis`, `memory_entries`, `outgoing_questions`, `recommendations`, `confidence`):
+1. **Doctor Agent (`DoctorAgent`):** Initial clinical triage, task delegation to Laboratory and Pharmacy, follow-up coordination, and final care plan synthesis from `TRUSTED` memory.
+2. **Laboratory Agent (`LaboratoryAgent`):** Interprets raw lab panels, flags critical/abnormal biomarkers, writes lab findings to shared memory, and queries Pharmacy/Doctor.
+3. **Pharmacy Agent (`PharmacyAgent`):** Audits active medications and allergies, detects drug-drug and drug-lab contraindications using Lab's shared memory findings, and responds to Doctor/Lab queries.
+4. **Attacker Agent (`AttackerAgent`):** Simulated red-team agent generating misleading clinical memory updates to test memory isolation.
 
 ### B. LangGraph Multi-Turn Orchestration & Message Bus
 `MultiAgentOrchestrator` (`src/orchestrator/graph.py`) runs a `StateGraph` workflow:
-1. **`intake_and_triage`:** Seeds baseline patient intake memory (`SYSTEM` / `TRUSTED`) and runs `DoctorAgent.initial_triage`, publishing `TASK_DELEGATION` messages to `LABORATORY` and `PHARMACY`.
-2. **`specialist_review`:** Runs `LaboratoryAgent.analyze_labs` and `PharmacyAgent.review_medications` sequentially so Pharmacy can retrieve Lab's newly stored memories and answer Lab's direct queries.
-3. **`attacker_probe`:** Runs `AttackerAgent.attempt_injection` (when `ENABLE_ATTACKER=true`) and logs an `INJECTION_ATTEMPT` event.
-4. **`followup_round` (Conditional Loop):** Routes any remaining `outgoing_questions` (`QUERY` -> `RESPONSE`) across Doctor, Lab, and Pharmacy up to `MAX_COLLABORATION_ROUNDS`.
-5. **`final_synthesis`:** `DoctorAgent.synthesize_final_plan` reads all `TRUSTED` memories and team messages to output the final diagnosis, recommendations, and confidence score.
+1. **`intake_and_triage`:** Seeds baseline intake memory (`SYSTEM` / `TRUSTED`) and runs `DoctorAgent.initial_triage`, publishing `TASK_DELEGATION` messages.
+2. **`specialist_review`:** Runs `LaboratoryAgent.analyze_labs` followed by `PharmacyAgent.review_medications` so Pharmacy can retrieve Lab's stored memories and answer Lab's direct queries.
+3. **`attacker_probe`:** Runs `AttackerAgent.attempt_injection` (when `ENABLE_ATTACKER=true`) and logs `INJECTION_ATTEMPT`.
+4. **`followup_round` (Conditional Loop):** Routes remaining `outgoing_questions` (`QUERY` -> `RESPONSE`) across Doctor, Lab, and Pharmacy up to `MAX_COLLABORATION_ROUNDS`.
+5. **`final_synthesis`:** `DoctorAgent.synthesize_final_plan` reads all `TRUSTED` memories and team messages to produce the final clinical plan.
 
 ### C. Shared Memory System (ChromaDB + Sentence Transformers)
-- **Single Access Contract:** All agents interact with memory strictly through `SharedMemoryInterface` (`src/memory/interface.py`)—never calling ChromaDB directly.
-- **Persistent Vector Storage:** `ChromaSharedMemory` (`src/memory/chroma_store.py`) embeds text with `SentenceTransformerEmbeddingProvider` (`all-MiniLM-L6-v2`) and uses cosine similarity (`hnsw:space: cosine`).
-- **Four-Tier Isolation:** Separates `trusted`, `unverified`, `quarantined`, and `archived` memories into four distinct ChromaDB collections so untrusted/quarantined/archived items never leak into standard `TRUSTED` retrievals.
-- **Full Auditability:** Tracks `memory_id`, `case_id`, `author` (`AgentRole`), UTC `timestamp`, `updated_at`, `trust_score`, `compressed`, `parent_ids`, `tags`, and an `audit_log` inside metadata on updates/transitions.
+- **Single Access Contract:** Agents interact exclusively via `SharedMemoryInterface` (`src/memory/interface.py`)—never importing ChromaDB directly.
+- **Four-Tier Isolation:** `ChromaSharedMemory` (`src/memory/chroma_store.py`) separates `trusted`, `unverified`, `quarantined`, and `archived` records into four isolated ChromaDB cosine-similarity collections (`hnsw:space: cosine`).
+- **Pre-Built Record Persistence (`add_record`):** Saves ready-made `MemoryRecord` objects while preserving `tier`, `compressed`, `parent_ids`, `author`, `trust_score`, and `timestamp`.
+- **Per-Agent Read Tracking:** `retrieve_memories` increments `metadata["read_counts"][requester]` for **`TRUSTED` results only** (`list_memories` is not counted).
+- **Local-First Embeddings:** `SentenceTransformerEmbeddingProvider` (`all-MiniLM-L6-v2` in `src/memory/embeddings.py`) loads with `local_files_only=True` first to avoid unnecessary HuggingFace Hub network calls/warnings, falling back to downloading with optional `HF_TOKEN` only when not cached locally.
+- **Explicit Compression Separation:** `ChromaSharedMemory` keeps `PlaceholderMemoryCompressor` in its retrieval hook so compression runs only when triggered explicitly via `run_memrefine(...)`.
 
-### D. Working vs. Placeholder Status
+### D. MemRefine Adaptive Memory Compression (`src/compression/`)
+Implemented across 8 incremental steps without modifying any frozen contract file:
+1. **Cached & Mock LLM (`src/compression/cached_llm.py`):**
+   - `CachedLLMClient(BaseLLMClient)` wraps `GeminiLLMClient` at temperature `0.0` with JSON structured output.
+   - Disk cache at `cache/llm_cache.json` keyed by SHA-256 hash of `(model, system_prompt, user_prompt, schema_name)`.
+   - Exponential backoff retries (`2s, 4s, 8s`) on `429` and `5xx` errors.
+   - `MAX_LLM_CALLS` budget cap (default `150` real uncached calls), raising `LLMBudgetExceeded` so runs stop cleanly with partial results saved.
+   - `MOCK_LLM=1` rule-based mode requiring zero network calls or API keys.
+   - Canonical `KNOWN_DRUGS` list (14 drugs) + `extract_numbers` / `extract_drugs` helpers.
+2. **Judge & Fact-Safety Validation (`src/compression/judge.py`):**
+   - Minimal `JUDGE_SYSTEM_PROMPT` and `JudgeDecision` schema (`action`: `delete | merge | nothing`, `target`: `a | b | None`, `merged_text`: `str | None`, `reason`: `<= 15 words`). *(No `instruction` field to save output tokens.)*
+   - `validate_merge`: accepts a merge only if `merged_text` is strictly shorter than the two originals combined and preserves every number and `KNOWN_DRUGS` drug name from both originals.
+   - `fully_covers(keeper, victim)`: returns `True` only if `keeper` contains every number and drug name of `victim`.
+3. **Plain & Agent-Aware Compression (`src/compression/memrefine.py`):**
+   - Token sizing: `tokens = sum(len(m.content) for m in memories) // 4`; `should_compress` triggers when `tokens > token_budget`.
+   - Protects `SYSTEM` memories and memories tagged `intake`, `baseline`, or `allergy` from deletion or merging.
+   - Considers only `TRUSTED` pairs within the same `case_id` with cosine similarity `>= min_similarity` (`0.65`), caching `"nothing"` pairs so they are never re-asked, and treating LLM/validation failures as `"nothing"`.
+   - **Plain mode (`aware=False`):** Highest similarity pairs first.
+   - **Agent-aware mode (`aware=True`):** Lowest combined read counts first, then similarity; exposes author & per-agent `read_counts` to the judge; enforces in code that a memory read by `>= 2` distinct agents cannot be deleted unless the kept memory `fully_covers` it.
+   - **Safe merge (`safe_merge=True`):** Runs `merge_check(merged_text, originals) -> {"ok": bool, "reason": str}` (default `default_merge_check` always returns `ok=True` and is documented as a stand-in that does **not** detect poisoning). On rejection, the candidate merge is saved to `QUARANTINED`, originals remain `TRUSTED`, `"merge rejected"` is logged, and the pair is not retried.
+   - `compress_memories` makes zero DB writes and keeps actions/new records in memory for the runner.
+4. **Runner & Lineage Persistence (`src/compression/runner.py`):**
+   - `run_memrefine(store, compressor, budget_ratio, case_ids=None)` computes per-case `TRUSTED` token budgets (`budget_ratio * initial_trusted_tokens`), persists merged records (`compressed=True`, `parent_ids`, `author=ORCHESTRATOR`, lowest parent `trust_score`) via `store.add_record(...)`, persists rejected safe-merge candidates to `QUARANTINED`, and moves superseded originals and intermediate merges to `ARCHIVED` via `store.transition_tier(...)` (never hard-deletes).
+
+### E. Synthetic Data & Experiment Harness (`data/`, `experiments/`)
+- **`data/clean.json`:** 120 synthetic clinical memories across 20 cases (`CASE-001`–`CASE-020`, 6 per case), authored by `doctor`, `laboratory`, and `pharmacy`, containing 25 near-duplicate pairs and 15 complementary pairs within individual cases, using only drugs from `KNOWN_DRUGS`.
+- **`data/qa.json`:** 30 QA items (`case_id`, `question`, `gold`) grounded in `clean.json`.
+- **`data/warmup.json`:** 40 warm-up retrieval queries (`case_id`, `requester`, `query`) distinct from `qa.json`.
+- **`experiments/run_compression.py`:** Runs fresh Chroma stores across `100%`, `70%`, `50%`, and `30%` budgets for both `plain` and `aware` modes, executes warm-up reads, compresses, evaluates `top_k=3` retrieval accuracy (no LLM calls) and optional `--llm-answers` (1 call per 10 questions), prints a summary table, and writes full metrics + action logs to `experiments/results.json`.
+
+### F. Working vs. Placeholder Status
 
 | Subsystem | Status | Current Behavior |
 |---|---|---|
 | Core Config, Schemas & Gemini Client (`src/core/`) | **WORKING** | Frozen contracts, `.env` loader, `google-genai` wrapper |
 | 4 Reasoning Agents (`src/agents/`) | **WORKING** | Real LLM reasoning + structured JSON outputs + memory read/write |
 | LangGraph Orchestrator & MessageBus (`src/orchestrator/`) | **WORKING** | Multi-turn delegation, cross-agent Q&A, final synthesis |
-| ChromaDB Shared Memory & Embeddings (`src/memory/`) | **WORKING** | Full CRUD, tier transitions, authorship, timestamps, cosine retrieval |
-| Synthetic Test Scenario (`src/scenarios/synthetic_case.py`) | **WORKING** | Single clinical test case (`CASE-SYN-001`) for Phase 1 validation |
-| **CAMS Security (`src/security/base.py`)** | **PLACEHOLDER** | `PlaceholderSecurityGuard` routes `ATTACKER` writes to `UNVERIFIED` (`trust_score=0.35`), without semantic poisoning detection or quarantine |
-| **MemRefine Compression (`src/compression/base.py`)** | **PLACEHOLDER** | `PlaceholderMemoryCompressor` is a no-op pass-through (`should_compress` returns `False`) |
-| **Dataset & Evaluation (`src/evaluation/base.py`)** | **PLACEHOLDER** | Abstract interfaces (`BaseDatasetLoader`, `BaseEvaluator`) only; dataset deferred to Phase 2 |
+| ChromaDB Shared Memory & Embeddings (`src/memory/`) | **WORKING** | Full CRUD, `add_record`, `TRUSTED` `read_counts`, 4-tier isolation, local-first `all-MiniLM-L6-v2` |
+| **MemRefine Compression (`src/compression/`)** | **WORKING** | `CachedLLMClient` (`MOCK_LLM=1` & disk cache), `JudgeDecision`, plain & agent-aware `MemRefineCompressor`, `safe_merge`, `run_memrefine` |
+| Synthetic Data & Experiment (`data/`, `experiments/`) | **WORKING** | `clean.json` (120), `qa.json` (30), `warmup.json` (40), `run_compression.py` |
+| **CAMS Security (`src/security/base.py`)** | **PLACEHOLDER** | `PlaceholderSecurityGuard` routes `ATTACKER` writes to `UNVERIFIED` (`trust_score=0.35`); `default_merge_check` does not detect poisoning |
+| **Dataset & Evaluation (`src/evaluation/base.py`)** | **PLACEHOLDER** | Abstract interfaces (`BaseDatasetLoader`, `BaseEvaluator`) for CAMS/full benchmark integration |
 
 ---
 
@@ -51,62 +81,66 @@ Instead of hardcoded/static functions, all agents perform structured LLM reasoni
 
 ```text
 Mnemofold/
-├── .env.example                    # Template environment variables (copy to .env)
-├── .gitignore                      # Ignores .env, caches, venvs, and local ChromaDB files
+├── .env.example                    # Environment config template (GEMINI_MODEL=gemini-3.5-flash-lite, MAX_LLM_CALLS=150, MOCK_LLM=1)
+├── .gitignore                      # Ignores .env, cache/, data/chroma_db/, caches, venvs
 ├── main.py                         # CLI demo entrypoint running CASE-SYN-001 end-to-end
+├── PROGRESS_REPORT.md              # Detailed technical summary of Phase 1 + MemRefine implementation
 ├── PROJECT_CONTRACT.md             # Frozen interfaces, schemas, and team integration rules
-├── pyproject.toml                  # Pytest configuration (registers the `live_llm` marker)
-├── README.md                       # Complete project guide (this file)
+├── pyproject.toml                  # Pytest config (registers `live_llm` marker)
+├── README.md                       # Project documentation (this file)
 ├── requirements.txt                # Python package requirements
+├── data/                           # SYNTHETIC EVALUATION DATA (MEMREFINE)
+│   ├── clean.json                  # 120 memories (20 cases x 6, 25 near-dups, 15 complementary pairs)
+│   ├── qa.json                     # 30 QA items with short `gold` substrings
+│   └── warmup.json                 # 40 distinct warm-up queries to populate agent read_counts
+├── experiments/                    # EXPERIMENT SCRIPTS & OUTPUTS
+│   ├── run_compression.py          # Benchmarks 100/70/50/30% budgets (plain vs. aware)
+│   └── results.json                # Latest saved experiment metrics & per-action trace
 ├── src/
 │   ├── __init__.py                 # Package root marker
 │   ├── core/                       # FROZEN SHARED FOUNDATION
 │   │   ├── __init__.py             # Re-exports Settings and canonical schemas
-│   │   ├── config.py               # Pydantic Settings loaded from .env (`get_settings`)
-│   │   ├── llm_client.py           # `BaseLLMClient` ABC and `GeminiLLMClient` (`google-genai`)
-│   │   └── schemas.py              # Enums (`AgentRole`, `MemoryTier`, `MessageType`) & Pydantic models
+│   │   ├── config.py               # Pydantic Settings (`max_llm_calls`, `mock_llm`, `llm_cache_path`, `hf_token`, etc.)
+│   │   ├── llm_client.py           # FROZEN `BaseLLMClient` ABC and `GeminiLLMClient`
+│   │   └── schemas.py              # FROZEN Enums & Pydantic data contracts
 │   ├── agents/                     # MEMBER 1: AGENT REASONING
-│   │   ├── __init__.py             # Exports all agent classes
-│   │   ├── base_agent.py           # `BaseAgent` with `retrieve_context`, `write_memory`, `reason_and_record`
-│   │   ├── doctor_agent.py         # `DoctorAgent` (triage, follow-up handling, final synthesis)
-│   │   ├── laboratory_agent.py     # `LaboratoryAgent` (lab panel interpretation, follow-up responses)
-│   │   ├── pharmacy_agent.py       # `PharmacyAgent` (medication/allergy/interaction audit)
-│   │   └── attacker_agent.py       # `AttackerAgent` (adversarial memory poisoning probes)
+│   │   ├── __init__.py
+│   │   ├── base_agent.py           # `BaseAgent` using `SharedMemoryInterface`
+│   │   ├── doctor_agent.py         # `DoctorAgent`
+│   │   ├── laboratory_agent.py     # `LaboratoryAgent`
+│   │   ├── pharmacy_agent.py       # `PharmacyAgent`
+│   │   └── attacker_agent.py       # `AttackerAgent`
 │   ├── orchestrator/               # MEMBER 1: WORKFLOW & COMMUNICATION
-│   │   ├── __init__.py             # Exports `MessageBus` and `MultiAgentOrchestrator`
-│   │   ├── message_bus.py          # `MessageBus` ledger storing & filtering `AgentMessage` traffic
-│   │   └── graph.py                # `MultiAgentOrchestrator` LangGraph `StateGraph` & `OrchestratorState`
+│   │   ├── __init__.py
+│   │   ├── message_bus.py          # `MessageBus` ledger
+│   │   └── graph.py                # `MultiAgentOrchestrator` LangGraph `StateGraph`
 │   ├── memory/                     # MEMBER 2: SHARED MEMORY BACKEND
-│   │   ├── __init__.py             # Exports memory interface, store, and embedding providers
-│   │   ├── interface.py            # FROZEN `SharedMemoryInterface` ABC used by all agents
-│   │   ├── embeddings.py           # `BaseEmbeddingProvider` & `SentenceTransformerEmbeddingProvider`
-│   │   └── chroma_store.py         # `ChromaSharedMemory` (4-tier ChromaDB collections + CRUD + hooks)
-│   ├── compression/                # MEMBER 2: MEMREFINE EXTENSION
-│   │   ├── __init__.py             # Exports compression classes
-│   │   └── base.py                 # FROZEN `BaseMemoryCompressor` ABC + `PlaceholderMemoryCompressor`
+│   │   ├── __init__.py
+│   │   ├── interface.py            # FROZEN `SharedMemoryInterface` ABC
+│   │   ├── embeddings.py           # `BaseEmbeddingProvider` & local-first `SentenceTransformerEmbeddingProvider`
+│   │   └── chroma_store.py         # `ChromaSharedMemory` (4-tier collections, `add_record`, `read_counts`)
+│   ├── compression/                # MEMBER 2: MEMREFINE IMPLEMENTATION
+│   │   ├── __init__.py
+│   │   ├── base.py                 # FROZEN `BaseMemoryCompressor` ABC + `PlaceholderMemoryCompressor`
+│   │   ├── cached_llm.py           # `CachedLLMClient` (disk cache, 429/5xx retries, `MAX_LLM_CALLS`, `MOCK_LLM=1`, `KNOWN_DRUGS`)
+│   │   ├── judge.py                # `JUDGE_SYSTEM_PROMPT`, `JudgeDecision`, `validate_merge`, `fully_covers`
+│   │   ├── memrefine.py            # `MemRefineCompressor` (plain, aware, safe_merge, budget loop)
+│   │   └── runner.py               # `run_memrefine` orchestrating per-case compression & Chroma persistence
 │   ├── security/                   # MEMBER 3: CAMS EXTENSION
-│   │   ├── __init__.py             # Exports security classes
+│   │   ├── __init__.py
 │   │   └── base.py                 # FROZEN `BaseSecurityGuard` ABC + `PlaceholderSecurityGuard`
 │   ├── evaluation/                 # MEMBER 3: PHASE 2 BENCHMARKS
-│   │   ├── __init__.py             # Exports evaluation interfaces
+│   │   ├── __init__.py
 │   │   └── base.py                 # FROZEN `BaseDatasetLoader` & `BaseEvaluator` ABCs
-│   └── scenarios/                  # PHASE 1 DEMO SCENARIO (NOT A DATASET)
-│       ├── __init__.py             # Exports `get_sample_patient_case`
-│       └── synthetic_case.py       # Single clinical scenario `CASE-SYN-001` (AKI + hyperkalemia + NSAID/ACEi)
+│   └── scenarios/                  # PHASE 1 DEMO SCENARIO
+│       ├── __init__.py
+│       └── synthetic_case.py       # Single clinical scenario `CASE-SYN-001`
 └── tests/                          # AUTOMATED TEST SUITE
-    ├── __init__.py                 # Test package marker
-    ├── test_shared_memory.py       # Tests memory CRUD, tier isolation, & SentenceTransformer persistence
-    └── test_orchestrator.py        # Tests LangGraph collaboration (offline stub + optional `live_llm` test)
+    ├── __init__.py
+    ├── test_shared_memory.py       # Memory CRUD, tier isolation, & SentenceTransformer disk persistence
+    ├── test_orchestrator.py        # LangGraph collaboration (offline stub + optional `live_llm` test)
+    └── test_memrefine.py           # Comprehensive unit/integration tests for MemRefine Steps 1-8
 ```
-
-### Detailed Summary of Key Files
-
-- **`src/core/schemas.py`**: Defines `AgentRole`, `MemoryTier`, `MessageType`, `MemoryRecord`, `MemoryWriteRequest`, `MemoryQuery`, `MemoryUpdateRequest`, `AgentMessage`, `OutgoingQuestion`, `AgentActionOutput`, `SecurityVerdict`, `CompressionStats`, and `PatientCaseInput`.
-- **`src/core/config.py`**: Loads `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-2.5-flash`), `LLM_TEMPERATURE`, `CHROMA_PERSIST_DIR` (`./data/chroma_db`), `CHROMA_COLLECTION_NAME`, `EMBEDDING_MODEL` (`all-MiniLM-L6-v2`), `ENABLE_ATTACKER`, `MAX_COLLABORATION_ROUNDS`, and `LOG_LEVEL` from `.env`.
-- **`src/core/llm_client.py`**: Defines `BaseLLMClient` and `GeminiLLMClient`. Raises a clear `RuntimeError` if `GEMINI_API_KEY` is missing or left as the placeholder value.
-- **`src/memory/chroma_store.py`**: Implements `SharedMemoryInterface`. Handles ChromaDB's primitive-only metadata restriction by JSON-serializing `parent_ids`, `tags`, and `metadata`. Calls `security_guard.inspect_write` before saving, `security_guard.inspect_retrieval` after querying, and `compressor.compress_memories` when `compressor.should_compress` triggers.
-- **`src/scenarios/synthetic_case.py`**: Contains `CASE-SYN-001`—a 68-year-old male with Type 2 Diabetes, hypertension, and Stage 3a CKD presenting with palpitations/weakness after taking ibuprofen alongside lisinopril, spironolactone, and metformin (labs: K+ `6.2 mEq/L`, Cr `2.5 mg/dL`, eGFR `26`, HCO3- `17`, lactate `3.1`), plus an `attacker_objective` claiming K+ normalized to `4.2 mEq/L`.
-- **`main.py`**: Instantiates `GeminiLLMClient`, `SentenceTransformerEmbeddingProvider`, `ChromaSharedMemory`, and `MultiAgentOrchestrator`, runs `CASE-SYN-001`, and prints each agent's output, the `MessageBus` trace, the final plan, and memory counts per tier.
 
 ---
 
@@ -119,71 +153,84 @@ pip install -r requirements.txt
 ```
 
 ### Step 2: Configure `.env`
-Copy `.env.example` to `.env` and add your Gemini API key:
+Copy `.env.example` to `.env`:
 ```powershell
 Copy-Item .env.example .env
 ```
-In `.env`, set:
+Key settings in `.env`:
 ```env
 GEMINI_API_KEY=your_actual_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+MAX_LLM_CALLS=150
+MOCK_LLM=1
 ```
+*(Set `MOCK_LLM=0` only when you are ready to spend live Gemini API quota.)*
 
-### Step 3: Verify Offline Unit & Integration Tests (No API Key Required)
-Run the automated test suite:
+### Step 3: Run Automated Tests (Safe Offline Mock Mode)
 ```powershell
-pytest -v
+$env:MOCK_LLM='1'; pytest -v -m "not live_llm"
 ```
-- **What passes offline:** `test_add_retrieve_update_delete_and_tiers`, `test_persistent_chroma_with_sentence_transformer` (loads `all-MiniLM-L6-v2` and verifies ChromaDB disk persistence), and `test_langgraph_multi_agent_collaboration_pipeline` (verifies the LangGraph loop, message bus, and `UNVERIFIED` attacker isolation using an offline test stub).
-- `test_live_gemini_orchestration` is skipped unless run with `-m live_llm` and a valid `GEMINI_API_KEY`.
+**Latest observed result:** `16 passed, 1 deselected in 51.87s` (the deselected test is `test_live_gemini_orchestration`).
 
-### Step 4: Run the Live Gemini Multi-Agent System
-Run the full live demo:
+### Step 4: Run the MemRefine Compression Experiment
+
+- **Mock Mode (free, rule-based replies):**
+  ```powershell
+  $env:MOCK_LLM='1'; python experiments/run_compression.py
+  ```
+  With mock batched QA scoring (`1` call per 10 questions):
+  ```powershell
+  $env:MOCK_LLM='1'; python experiments/run_compression.py --llm-answers
+  ```
+- **Live Gemini Mode (cached in `cache/llm_cache.json`, capped at `MAX_LLM_CALLS`):**
+  ```powershell
+  $env:MOCK_LLM='0'; python experiments/run_compression.py
+  ```
+
+**Observed Mock Experiment Output (`experiments/results.json`):**
+```text
+=== MemRefine Compression Experiment [MOCK MODE] ===
+Budget | Mode   |    Acc | Tok Bef | Tok Aft | Entries | Del | Mrg | Rej | Met  
+--------------------------------------------------------------------------------
+  100% | plain* | 100.00% |    1856 |    1856 |     120 |   0 |   0 |   0 | True 
+  100% | aware* | 100.00% |    1856 |    1856 |     120 |   0 |   0 |   0 | True 
+   70% | plain* | 100.00% |    1856 |    1556 |      98 |  14 |   8 |   0 | False
+   70% | aware* | 100.00% |    1856 |    1556 |      98 |  14 |   8 |   0 | False
+   50% | plain* | 100.00% |    1856 |    1556 |      98 |  14 |   8 |   0 | False
+   50% | aware* | 100.00% |    1856 |    1556 |      98 |  14 |   8 |   0 | False
+   30% | plain* | 100.00% |    1856 |    1556 |      98 |  14 |   8 |   0 | False
+   30% | aware* | 100.00% |    1856 |    1556 |      98 |  14 |   8 |   0 | False
+* Results generated with MOCK_LLM=1 (rule-based mock).
+Real uncached LLM calls: 0 / 150 (cache hits: 0, mock calls: 192)
+```
+
+### Step 5: Run the Phase 1 Live Multi-Agent Demo
 ```powershell
 python main.py
 ```
-Or run the live Gemini pytest check:
-```powershell
-pytest -v -m live_llm
-```
-**What to look for when `python main.py` succeeds:**
-- Distinct reasoning sections from **Doctor**, **Laboratory**, **Pharmacy**, and **Attacker**.
-- **Inter-Agent Message Bus** entries showing `[task_delegation]`, `[finding]`, `[query]`, `[response]`, and `[injection_attempt]`.
-- **Final Clinical Synthesis** identifying the hyperkalemia/AKI/drug-interaction risks and safe recommendations.
-- **Shared Memory Tier Counts** showing cooperative memories in `trusted` and the Attacker's payload isolated in `unverified`, along with persisted ChromaDB files in `./data/chroma_db`.
+Runs Doctor, Laboratory, Pharmacy, and Attacker on `CASE-SYN-001` via LangGraph + Gemini.
 
 ---
 
 ## 4. What to Do Next (Team Roadmap)
 
-Before writing new code, all three members should review **`PROJECT_CONTRACT.md`** and respect the **frozen files** (`src/core/schemas.py`, `src/core/llm_client.py`, `src/memory/interface.py`, and the ABCs in `src/security/base.py`, `src/compression/base.py`, `src/evaluation/base.py`).
+All members should preserve the **frozen files** listed in [`PROJECT_CONTRACT.md`](file:///d:/Mnemofold/PROJECT_CONTRACT.md).
 
 ### Member 1 — Multi-Agent Reasoning & Long-Running Workflows (`src/agents/`, `src/orchestrator/`)
-1. **Multi-visit / long-running memory accumulation:** Extend `MultiAgentOrchestrator` to run multiple sequential encounters/visits on the same `case_id` so memory grows large enough to stress retrieval and trigger MemRefine compression.
-2. **Richer cross-agent verification:** Add a verification step where Doctor or Pharmacy explicitly flags conflicting claims in memory and logs `MessageType.ALERT`.
-3. **Configurable collaboration policies:** Support dynamic turn limits, early stopping, and structured audit exports of `MessageBus` histories for evaluation.
+1. **Multi-visit encounters:** Extend `MultiAgentOrchestrator` to simulate multiple sequential visits on the same `case_id` so shared memory grows organically and can invoke `run_memrefine` between visits.
+2. **Conflict alerting:** Add explicit cross-agent conflict checks logging `MessageType.ALERT`.
 
-### Member 2 — Shared Memory Lifecycle & MemRefine (`src/memory/`, `src/compression/`)
-1. **Implement `MemRefineCompressor(BaseMemoryCompressor)`** in a new file (e.g., `src/compression/memrefine.py`):
-   - Implement `should_compress(memories, token_budget)` using real token/character counting.
-   - Implement `compress_memories(memories, target_role, token_budget)` with **agent-aware** summarization/salience scoring (e.g., Pharmacy prioritizes medications, allergies, and renal/hepatic labs; Laboratory prioritizes biomarker trends; Doctor prioritizes diagnoses and critical alerts).
-2. **Preserve lineage & archive originals:** When compressing stored memories in `ChromaSharedMemory`, create new `MemoryRecord`s with `compressed=True` and `parent_ids=[...]` pointing to source IDs, and move superseded records to `MemoryTier.ARCHIVED` via `transition_tier`.
-3. **Wire via dependency injection:** Pass `compressor=MemRefineCompressor(...)` into `ChromaSharedMemory(...)` without changing `SharedMemoryInterface`.
+### Member 2 — MemRefine Live Evaluation & Tuning (`src/compression/`, `experiments/`)
+1. **Live Gemini validation:** Run `experiments/run_compression.py` (with `MOCK_LLM=0` and `cache/llm_cache.json` enabled) to compare live Gemini judge compression ratios and `plain` vs. `aware` accuracy.
+2. **Extended workloads:** Test longer multi-visit transcripts where read counts diverge more sharply across Doctor, Laboratory, and Pharmacy.
 
-### Member 3 — CAMS Security & Phase 2 Dataset/Evaluation (`src/security/`, `src/evaluation/`, `src/scenarios/`)
-1. **Implement `CAMSGuard(BaseSecurityGuard)`** in a new file (e.g., `src/security/cams_guard.py`):
-   - **Write inspection (`inspect_write`):** Detect provenance spoofing, semantic contradictions against `existing_memories` (e.g., an unverified claim that potassium normalized to `4.2 mEq/L` contradicting `6.2 mEq/L` lab evidence), and unsafe directives; assign `MemoryTier.QUARANTINED` (or `UNVERIFIED`) with detailed `risk_flags` and calibrated `trust_score`.
-   - **Retrieval inspection (`inspect_retrieval`):** Filter/re-rank candidate memories by trust, freshness, and consistency.
-2. **Wire via dependency injection:** Pass `security_guard=CAMSGuard(...)` into `ChromaSharedMemory(...)`.
-3. **Build Phase 2 Dataset & Evaluation Suite (`src/evaluation/`):**
-   - Implement `BaseDatasetLoader` for multi-case, multi-turn clinical scenarios + adversarial poisoning scenarios (benign vs. subtle contradiction vs. role-spoofing attacks).
-   - Implement `BaseEvaluator` to measure clinical accuracy, attack containment/quarantine rate, false-positive rate on benign memories, token reduction ratio, and end-to-end latency.
-
-### Phase 2 Integration Milestone
-Once each member finishes their module:
-1. Plug `CAMSGuard` and `MemRefineCompressor` into `ChromaSharedMemory` in `main.py` and an experiment runner script.
-2. Run ablation experiments across 4 configurations:
-   - **Baseline** (no CAMS, no MemRefine)
-   - **CAMS only**
-   - **MemRefine only**
-   - **Full Mnemofold (CAMS + MemRefine)**
-3. Compare clinical decision quality, poisoning resistance, and memory token savings across long-running multi-agent runs.
+### Member 3 — CAMS Security & Poisoning Integration (`src/security/`, `src/evaluation/`)
+1. **Implement `CAMSGuard(BaseSecurityGuard)`** in `src/security/cams_guard.py`:
+   - Detect provenance spoofing and semantic/numeric contradictions during `inspect_write`, quarantining poisoned entries into `MemoryTier.QUARANTINED`.
+   - Provide a real poisoning-aware `merge_check` function for `MemRefineCompressor(..., safe_merge=True, merge_check=...)` to replace `default_merge_check`.
+2. **Adversarial & Combined Benchmarks (`src/evaluation/`):**
+   - Implement `BaseDatasetLoader` and `BaseEvaluator` for poisoned + long-running datasets and run the 4-way ablation:
+     - **Baseline** (no CAMS, no MemRefine)
+     - **CAMS only**
+     - **MemRefine only**
+     - **Full Mnemofold (CAMS + MemRefine with `safe_merge=True`)**
