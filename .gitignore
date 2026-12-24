@@ -17,3 +17,4 @@ data/chroma_db/
 # Logs & Scratch
 logs/
 *.log
+cache/

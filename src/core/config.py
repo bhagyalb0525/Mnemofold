@@ -20,13 +20,17 @@ class Settings(BaseSettings):
 
     # Gemini LLM Settings
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     llm_temperature: float = 0.2
+    max_llm_calls: int = 150
+    mock_llm: bool = False
+    llm_cache_path: str = "./cache/llm_cache.json"
 
     # Shared Memory Settings
     chroma_persist_dir: str = "./data/chroma_db"
     chroma_collection_name: str = "mnemofold_shared_memory"
     embedding_model: str = "all-MiniLM-L6-v2"
+    hf_token: str = ""
 
     # Orchestration Settings
     enable_attacker: bool = True

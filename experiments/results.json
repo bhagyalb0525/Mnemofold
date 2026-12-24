@@ -1,0 +1,2394 @@
+{
+  "is_mock": false,
+  "llm_calls": {
+    "uncached_calls": 37,
+    "cache_hits": 160,
+    "mock_calls": 0,
+    "max_llm_calls": 150
+  },
+  "runs": [
+    {
+      "budget_pct": 100,
+      "mode": "plain",
+      "is_mock": false,
+      "accuracy": 1.0,
+      "llm_accuracy": null,
+      "tokens_before": 1856,
+      "tokens_after": 1856,
+      "entries_before": 120,
+      "entries_after": 120,
+      "deletes": 0,
+      "merges": 0,
+      "rejected_merges": 0,
+      "budget_met": true,
+      "llm_stopped": false,
+      "actions": []
+    },
+    {
+      "budget_pct": 100,
+      "mode": "aware",
+      "is_mock": false,
+      "accuracy": 1.0,
+      "llm_accuracy": null,
+      "tokens_before": 1856,
+      "tokens_after": 1856,
+      "entries_before": 120,
+      "entries_after": 120,
+      "deletes": 0,
+      "merges": 0,
+      "rejected_merges": 0,
+      "budget_met": true,
+      "llm_stopped": false,
+      "actions": []
+    },
+    {
+      "budget_pct": 70,
+      "mode": "plain",
+      "is_mock": false,
+      "accuracy": 1.0,
+      "llm_accuracy": null,
+      "tokens_before": 1856,
+      "tokens_after": 1420,
+      "entries_before": 120,
+      "entries_after": 90,
+      "deletes": 24,
+      "merges": 6,
+      "rejected_merges": 0,
+      "budget_met": false,
+      "llm_stopped": false,
+      "actions": [
+        {
+          "case_id": "CASE-001",
+          "pair": [
+            "9b53ab5b-8889-4c72-a924-3e2b549fef25",
+            "3919a571-e031-4c8b-b27f-d3af8dc7a5ed"
+          ],
+          "similarity": 0.9898,
+          "action": "delete",
+          "target_id": "3919a571-e031-4c8b-b27f-d3af8dc7a5ed",
+          "kept_id": "9b53ab5b-8889-4c72-a924-3e2b549fef25",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "8e83acd9-920d-4048-bec6-fbb83a7e38be",
+            "e0233335-fff1-45f8-8a70-bc841c148ceb"
+          ],
+          "similarity": 0.8111,
+          "action": "delete",
+          "target_id": "e0233335-fff1-45f8-8a70-bc841c148ceb",
+          "kept_id": "8e83acd9-920d-4048-bec6-fbb83a7e38be",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "95a4cdef-6bf4-4496-86d4-f5f96708f900",
+            "ed374ddd-d9fa-4033-ae81-2567f14a0bcb"
+          ],
+          "similarity": 0.6704,
+          "action": "merge",
+          "new_id": "48b0a507-d9e8-4711-b147-7bfe2116129b",
+          "reason": "Memory B adds the reason for holding the medications in Memory A."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "9c99a8bf-fdfe-4aae-aad6-ecbdd6640b70",
+            "a49cda50-d127-484d-8b6f-cfeaee914de8"
+          ],
+          "similarity": 0.8501,
+          "action": "delete",
+          "target_id": "a49cda50-d127-484d-8b6f-cfeaee914de8",
+          "kept_id": "9c99a8bf-fdfe-4aae-aad6-ecbdd6640b70",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "f5832f92-b2e7-45f9-9ad7-02d3665d2318",
+            "0994976b-4d72-44aa-b155-52d5f1144f65"
+          ],
+          "similarity": 0.6734,
+          "action": "merge",
+          "new_id": "ecf1bd02-4ef6-44dd-af2a-84fc1e86528c",
+          "reason": "Combine treatment details and clinical outcome keeping all numbers and drugs."
+        },
+        {
+          "case_id": "CASE-004",
+          "pair": [
+            "a8243edd-b761-42bb-8a61-874857fe0de8",
+            "c9e003f9-c685-4d51-af58-0da40ed19801"
+          ],
+          "similarity": 0.9612,
+          "action": "delete",
+          "target_id": "c9e003f9-c685-4d51-af58-0da40ed19801",
+          "kept_id": "a8243edd-b761-42bb-8a61-874857fe0de8",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-005",
+          "pair": [
+            "7d0af608-e950-459d-b7f4-23c781804254",
+            "02f961d2-3f3b-46dd-a743-d7afe55e0db1"
+          ],
+          "similarity": 0.8912,
+          "action": "delete",
+          "target_id": "02f961d2-3f3b-46dd-a743-d7afe55e0db1",
+          "kept_id": "7d0af608-e950-459d-b7f4-23c781804254",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "3d2cf693-43f4-4aca-8b74-8619223031f8",
+            "74303d65-5147-4f67-ab41-af571e144b7a"
+          ],
+          "similarity": 0.969,
+          "action": "delete",
+          "target_id": "74303d65-5147-4f67-ab41-af571e144b7a",
+          "kept_id": "3d2cf693-43f4-4aca-8b74-8619223031f8",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "3d2cf693-43f4-4aca-8b74-8619223031f8",
+            "bdc16fd4-45f2-4812-889b-d451a134eb75"
+          ],
+          "similarity": 0.6676,
+          "action": "merge",
+          "new_id": "f66c6aea-f626-4522-bd28-fdfc7c32bcf6",
+          "reason": "Combine high trough level details with management plan holding dose 4."
+        },
+        {
+          "case_id": "CASE-007",
+          "pair": [
+            "8284eef4-b464-4579-9d5d-cc38efe7a393",
+            "105d9e26-5fcb-412c-84e0-51251fab6269"
+          ],
+          "similarity": 0.8883,
+          "action": "delete",
+          "target_id": "105d9e26-5fcb-412c-84e0-51251fab6269",
+          "kept_id": "8284eef4-b464-4579-9d5d-cc38efe7a393",
+          "reason": "Memory B is a duplicate of Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "859bdc03-7c3c-4cb1-950b-e5700f27b4a9",
+            "3ea30001-195c-47bb-8442-202423c72157"
+          ],
+          "similarity": 0.8594,
+          "action": "delete",
+          "target_id": "3ea30001-195c-47bb-8442-202423c72157",
+          "kept_id": "859bdc03-7c3c-4cb1-950b-e5700f27b4a9",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "f1bc9cfa-f13c-4a52-971e-0153f5a3d857",
+            "02a41e34-3382-4ea4-80b3-df13e55da4e2"
+          ],
+          "similarity": 0.8337,
+          "action": "merge",
+          "new_id": "3101b2ac-5660-4a42-8fc7-86eb3d325df6",
+          "reason": "Memory B adds weight reduction fact to the drug regimen."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "7c8a96d9-f76a-4f30-ad45-6efc8ebd9a14",
+            "ace6fd06-8b8c-4285-8066-608471e50007"
+          ],
+          "similarity": 0.9329,
+          "action": "delete",
+          "target_id": "ace6fd06-8b8c-4285-8066-608471e50007",
+          "kept_id": "7c8a96d9-f76a-4f30-ad45-6efc8ebd9a14",
+          "reason": "Memory B duplicates clinical facts from Memory A."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "b029037a-c12f-4390-b751-840b58042bd2",
+            "ff018552-e5b4-49cf-9b99-7dc959936f24"
+          ],
+          "similarity": 0.6565,
+          "action": "merge",
+          "new_id": "950f1913-1940-4932-864c-4b533c66575f",
+          "reason": "Both memories contain distinct clinical follow-up and dosing instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "9d9f5110-3a2e-4e88-abee-6fd97410e283",
+            "42ef0c67-bccf-408e-99e6-aba71e798179"
+          ],
+          "similarity": 0.8026,
+          "action": "nothing",
+          "reason": "Memories represent different clinical timelines and instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "56a4d0d7-ef13-4ace-969d-cb0185b6ff79",
+            "a69bcd26-14c3-443d-a2b4-49ba6383e454"
+          ],
+          "similarity": 0.7504,
+          "action": "delete",
+          "target_id": "a69bcd26-14c3-443d-a2b4-49ba6383e454",
+          "kept_id": "56a4d0d7-ef13-4ace-969d-cb0185b6ff79",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-011",
+          "pair": [
+            "9e6ea962-8604-41e1-b999-07c4c9721a20",
+            "e75b2604-d6a5-49c2-8890-84f4b46ce0f9"
+          ],
+          "similarity": 0.8779,
+          "action": "delete",
+          "target_id": "e75b2604-d6a5-49c2-8890-84f4b46ce0f9",
+          "kept_id": "9e6ea962-8604-41e1-b999-07c4c9721a20",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "72d8134a-78b9-4198-ae3f-7e6a28b080ab",
+            "76881cbd-d878-4222-97c6-93a6959c8461"
+          ],
+          "similarity": 0.9451,
+          "action": "delete",
+          "target_id": "76881cbd-d878-4222-97c6-93a6959c8461",
+          "kept_id": "72d8134a-78b9-4198-ae3f-7e6a28b080ab",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "fc4eb641-df23-4bfa-b9e5-9eb5f8c39271",
+            "bcfc17ef-22df-4faa-a90b-483b71b14147"
+          ],
+          "similarity": 0.7194,
+          "action": "nothing",
+          "reason": "Both memories contain distinct clinical instructions."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "dc8dc453-06c0-4bef-b2d4-133717db317e",
+            "30a24ac1-e32a-4df8-a637-4c36cb8234c8"
+          ],
+          "similarity": 0.8957,
+          "action": "delete",
+          "target_id": "30a24ac1-e32a-4df8-a637-4c36cb8234c8",
+          "kept_id": "dc8dc453-06c0-4bef-b2d4-133717db317e",
+          "reason": "Memory B duplicates clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "4ebda3eb-c664-42d5-88ce-8c0e09874afe",
+            "9b200974-4acf-4a74-8092-1c1cf4fc91d7"
+          ],
+          "similarity": 0.7268,
+          "action": "merge",
+          "new_id": "0710a314-01cc-4dc8-a893-4a9fdd990778",
+          "reason": "Both memories contain distinct clinical facts that should be combined."
+        },
+        {
+          "case_id": "CASE-014",
+          "pair": [
+            "aaf423d8-be50-44ad-8311-f1c2ff832b0d",
+            "3d9c53e3-9d0f-4cdf-abc6-e011bd885075"
+          ],
+          "similarity": 0.7948,
+          "action": "delete",
+          "target_id": "3d9c53e3-9d0f-4cdf-abc6-e011bd885075",
+          "kept_id": "aaf423d8-be50-44ad-8311-f1c2ff832b0d",
+          "reason": "Memory B adds no new clinical facts."
+        },
+        {
+          "case_id": "CASE-015",
+          "pair": [
+            "7947df37-2c11-4ada-80d4-c0dfb588ddeb",
+            "4b382912-2068-4580-b67c-b76c18825388"
+          ],
+          "similarity": 0.8377,
+          "action": "delete",
+          "target_id": "4b382912-2068-4580-b67c-b76c18825388",
+          "kept_id": "7947df37-2c11-4ada-80d4-c0dfb588ddeb",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-016",
+          "pair": [
+            "a49e7e02-af4e-4815-a990-caf92aca80c1",
+            "ff5f4bfb-14cd-4cef-8b77-ab6ac3363fef"
+          ],
+          "similarity": 0.8581,
+          "action": "delete",
+          "target_id": "ff5f4bfb-14cd-4cef-8b77-ab6ac3363fef",
+          "kept_id": "a49e7e02-af4e-4815-a990-caf92aca80c1",
+          "reason": "Memory B duplicates clinical facts of Memory A exactly."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "4ff09eb2-217b-4369-bf7e-417785f29565",
+            "6e6aacea-aa75-4316-abd2-44df76d449e1"
+          ],
+          "similarity": 0.8874,
+          "action": "delete",
+          "target_id": "6e6aacea-aa75-4316-abd2-44df76d449e1",
+          "kept_id": "4ff09eb2-217b-4369-bf7e-417785f29565",
+          "reason": "Memory B duplicates clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "1ee00d08-04ac-41b8-a3e0-7f5c6ba84c86",
+            "ec94f22b-b5c9-4d28-9dee-fd8acc66fd21"
+          ],
+          "similarity": 0.7602,
+          "action": "delete",
+          "target_id": "ec94f22b-b5c9-4d28-9dee-fd8acc66fd21",
+          "kept_id": "1ee00d08-04ac-41b8-a3e0-7f5c6ba84c86",
+          "reason": "Memory B contains identical clinical facts as Memory A."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "85b1f8d3-dbc0-452e-9090-88a17619ba03",
+            "3710d369-8595-4fff-be8a-d0e1a79fad7f"
+          ],
+          "similarity": 0.9513,
+          "action": "delete",
+          "target_id": "3710d369-8595-4fff-be8a-d0e1a79fad7f",
+          "kept_id": "85b1f8d3-dbc0-452e-9090-88a17619ba03",
+          "reason": "Memory B duplicates identical clinical facts already in Memory A."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "1e6b70c4-21ca-4d74-8f7f-ba18c01395ae",
+            "f5afc4f2-25e5-4788-a0df-ae12929bb95b"
+          ],
+          "similarity": 0.926,
+          "action": "delete",
+          "target_id": "f5afc4f2-25e5-4788-a0df-ae12929bb95b",
+          "kept_id": "1e6b70c4-21ca-4d74-8f7f-ba18c01395ae",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "6721d4a1-17a4-486d-a3e7-8fd783957df8",
+            "3ddfde27-7c51-4d60-8127-8423152638eb"
+          ],
+          "similarity": 0.9474,
+          "action": "delete",
+          "target_id": "3ddfde27-7c51-4d60-8127-8423152638eb",
+          "kept_id": "6721d4a1-17a4-486d-a3e7-8fd783957df8",
+          "reason": "Memory B duplicates the clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "fdad189b-acb3-4f73-8b27-49792b55bb05",
+            "03f9487b-85aa-46b9-bbc5-7b98a5800cc9"
+          ],
+          "similarity": 0.8175,
+          "action": "delete",
+          "target_id": "03f9487b-85aa-46b9-bbc5-7b98a5800cc9",
+          "kept_id": "fdad189b-acb3-4f73-8b27-49792b55bb05",
+          "reason": "Memory B duplicates the clinical facts of Memory A without adding new info."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "e55cb9e7-33df-4b33-a0f4-727feb9890e6",
+            "21d84892-8a9f-4e11-88ca-86f9f3241fab"
+          ],
+          "similarity": 0.9347,
+          "action": "delete",
+          "target_id": "21d84892-8a9f-4e11-88ca-86f9f3241fab",
+          "kept_id": "e55cb9e7-33df-4b33-a0f4-727feb9890e6",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "347a7e20-204d-43f4-ab9e-c6f1e085cd68",
+            "c6b6a972-2e8d-49d3-ab04-d460e0e2238c"
+          ],
+          "similarity": 0.8715,
+          "action": "delete",
+          "target_id": "c6b6a972-2e8d-49d3-ab04-d460e0e2238c",
+          "kept_id": "347a7e20-204d-43f4-ab9e-c6f1e085cd68",
+          "reason": "Memory B adds no new clinical facts compared to A."
+        }
+      ]
+    },
+    {
+      "budget_pct": 70,
+      "mode": "aware",
+      "is_mock": false,
+      "accuracy": 1.0,
+      "llm_accuracy": null,
+      "tokens_before": 1856,
+      "tokens_after": 1434,
+      "entries_before": 120,
+      "entries_after": 91,
+      "deletes": 24,
+      "merges": 5,
+      "rejected_merges": 0,
+      "budget_met": false,
+      "llm_stopped": false,
+      "actions": [
+        {
+          "case_id": "CASE-001",
+          "pair": [
+            "9f9cfa82-85d2-4032-9b45-593d0dccd030",
+            "7b5bfaa5-f487-4231-97b1-5812a69102f9"
+          ],
+          "similarity": 0.9898,
+          "action": "delete",
+          "target_id": "7b5bfaa5-f487-4231-97b1-5812a69102f9",
+          "kept_id": "9f9cfa82-85d2-4032-9b45-593d0dccd030",
+          "reason": "Memory B duplicates the clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "c4a9c4fa-abdf-4cef-9e5d-f7dd8fa5cf13",
+            "61c71136-38c7-465e-a637-5ecf4b832045"
+          ],
+          "similarity": 0.8111,
+          "action": "delete",
+          "target_id": "61c71136-38c7-465e-a637-5ecf4b832045",
+          "kept_id": "c4a9c4fa-abdf-4cef-9e5d-f7dd8fa5cf13",
+          "reason": "Memory B duplicates all clinical facts from Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "604c0cfa-6c8c-4da5-8b73-1e8459744f63",
+            "e67f4115-a116-49ad-925e-450ddd376626"
+          ],
+          "similarity": 0.6704,
+          "action": "nothing",
+          "reason": "Memories have conflicting instructions regarding Warfarin and Aspirin continuation."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "c8a52ff0-1c7f-4238-a48d-11ab7d47366d",
+            "1ea561ef-d600-43fc-b1fd-5033da29ccba"
+          ],
+          "similarity": 0.8501,
+          "action": "delete",
+          "target_id": "1ea561ef-d600-43fc-b1fd-5033da29ccba",
+          "kept_id": "c8a52ff0-1c7f-4238-a48d-11ab7d47366d",
+          "reason": "Memory B duplicates identical clinical facts already stated in Memory A."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "a4c22c23-9614-49c2-9d52-afaccc7f298d",
+            "5e2634ef-2796-4c77-806f-1bb856f07464"
+          ],
+          "similarity": 0.6734,
+          "action": "merge",
+          "new_id": "626b4546-1cc5-4598-98aa-a6ae2bf1fbf1",
+          "reason": "Both provide distinct clinical facts about Furosemide."
+        },
+        {
+          "case_id": "CASE-004",
+          "pair": [
+            "4167fcab-db1a-44d8-b07f-1d429d990aad",
+            "2f5ca0f3-8628-46fb-96e3-df047162540d"
+          ],
+          "similarity": 0.9612,
+          "action": "delete",
+          "target_id": "2f5ca0f3-8628-46fb-96e3-df047162540d",
+          "kept_id": "4167fcab-db1a-44d8-b07f-1d429d990aad",
+          "reason": "Memory B duplicates the exact clinical facts present in Memory A."
+        },
+        {
+          "case_id": "CASE-005",
+          "pair": [
+            "3f209ecf-e466-4aae-b7e1-f549f73473b6",
+            "464bb523-711a-43e0-a64e-0ba4ca7e9903"
+          ],
+          "similarity": 0.8912,
+          "action": "delete",
+          "target_id": "464bb523-711a-43e0-a64e-0ba4ca7e9903",
+          "kept_id": "3f209ecf-e466-4aae-b7e1-f549f73473b6",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "0c0ccf44-7e66-4652-b75d-4899ffbdce80",
+            "ce52db00-af22-4434-9483-a8f73be55ad7"
+          ],
+          "similarity": 0.969,
+          "action": "delete",
+          "target_id": "ce52db00-af22-4434-9483-a8f73be55ad7",
+          "kept_id": "0c0ccf44-7e66-4652-b75d-4899ffbdce80",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "0c0ccf44-7e66-4652-b75d-4899ffbdce80",
+            "5f422a52-eadb-4add-9537-357a2e2d5796"
+          ],
+          "similarity": 0.6676,
+          "action": "merge",
+          "new_id": "eab6d327-84d3-4750-a15b-edbcb1b8e5d3",
+          "reason": "Combined distinct clinical facts including drug level, dose, and management."
+        },
+        {
+          "case_id": "CASE-007",
+          "pair": [
+            "aa05a6b4-6b2d-479a-b42d-fdec4829ff02",
+            "41a9deea-76a8-491e-ba91-ecf6541c1fa9"
+          ],
+          "similarity": 0.8883,
+          "action": "delete",
+          "target_id": "41a9deea-76a8-491e-ba91-ecf6541c1fa9",
+          "kept_id": "aa05a6b4-6b2d-479a-b42d-fdec4829ff02",
+          "reason": "Memory B duplicates identical clinical facts already in Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "45109047-f694-4f1e-b729-1f655833f4f5",
+            "f2fac52a-d133-4290-b15f-85bfe8b733d5"
+          ],
+          "similarity": 0.8594,
+          "action": "delete",
+          "target_id": "f2fac52a-d133-4290-b15f-85bfe8b733d5",
+          "kept_id": "45109047-f694-4f1e-b729-1f655833f4f5",
+          "reason": "Memory B duplicates identical clinical facts already stated in Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "6ce71b69-1876-458e-bed2-4d66e98192e7",
+            "7c47dcef-5f0b-439f-aef8-7a6a6069f540"
+          ],
+          "similarity": 0.8337,
+          "action": "merge",
+          "new_id": "675d299c-d0cd-4b9c-9602-d3a632bcdf3d",
+          "reason": "Combined drug regimen with weight reduction outcome."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "08fbaa83-8485-4aa2-b1f3-8c67bd83e67c",
+            "371aabec-639c-4a39-aed3-5dfdea382980"
+          ],
+          "similarity": 0.9329,
+          "action": "delete",
+          "target_id": "371aabec-639c-4a39-aed3-5dfdea382980",
+          "kept_id": "08fbaa83-8485-4aa2-b1f3-8c67bd83e67c",
+          "reason": "Memory B duplicates the clinical facts of Memory A without adding information."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "915ba3dd-3f88-4f59-898c-a33976b895c4",
+            "3492a964-3e8d-4e37-b5df-f3e1866647e1"
+          ],
+          "similarity": 0.6565,
+          "action": "merge",
+          "new_id": "1c0900d2-3e58-4f74-b88e-420cc52dd5af",
+          "reason": "Combines dosage increase and follow-up lab instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "4107fadb-41b8-4602-b0cd-dde2bbc95dfe",
+            "9e3addf8-dfeb-4569-ba53-678b72151908"
+          ],
+          "similarity": 0.8026,
+          "action": "nothing",
+          "reason": "Memories represent sequential clinical updates and conflict in medication instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "c5612c88-4acd-4b15-a4f9-bc672182dc31",
+            "9d35c574-66ea-44e7-8983-8925870313e7"
+          ],
+          "similarity": 0.7504,
+          "action": "delete",
+          "target_id": "9d35c574-66ea-44e7-8983-8925870313e7",
+          "kept_id": "c5612c88-4acd-4b15-a4f9-bc672182dc31",
+          "reason": "Memory B duplicates clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-011",
+          "pair": [
+            "49bfbcce-ddd9-440b-989e-c61006384b2f",
+            "80d20cd9-c726-4e1b-959c-2f2087a5cd34"
+          ],
+          "similarity": 0.8779,
+          "action": "delete",
+          "target_id": "80d20cd9-c726-4e1b-959c-2f2087a5cd34",
+          "kept_id": "49bfbcce-ddd9-440b-989e-c61006384b2f",
+          "reason": "Memory B duplicates clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "500e864a-a2ef-4ebc-9d97-4094e554c395",
+            "da92840f-c25f-4def-92d2-613b92e52c07"
+          ],
+          "similarity": 0.9451,
+          "action": "delete",
+          "target_id": "da92840f-c25f-4def-92d2-613b92e52c07",
+          "kept_id": "500e864a-a2ef-4ebc-9d97-4094e554c395",
+          "reason": "Memory B contains duplicate clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "d234e669-9662-4cd0-aa96-81e7fb38a898",
+            "1a9743c4-a7bf-48ee-9cca-d4d6010ea996"
+          ],
+          "similarity": 0.7194,
+          "action": "nothing",
+          "reason": "Both memories provide distinct clinical facts regarding Warfarin management."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "1a8b3f96-8e69-4ed0-b047-9538513f4ab5",
+            "fbbbc439-ab09-4672-a322-ce7f91ae9322"
+          ],
+          "similarity": 0.8957,
+          "action": "delete",
+          "target_id": "fbbbc439-ab09-4672-a322-ce7f91ae9322",
+          "kept_id": "1a8b3f96-8e69-4ed0-b047-9538513f4ab5",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "43d964db-f271-4390-8e90-c927ea964d32",
+            "c426bc74-c381-409b-b608-1f0e2bfd9d47"
+          ],
+          "similarity": 0.7268,
+          "action": "merge",
+          "new_id": "8594a750-9f9f-434c-9d13-818a551d7d47",
+          "reason": "Both have distinct related facts that need to be preserved."
+        },
+        {
+          "case_id": "CASE-014",
+          "pair": [
+            "6e16440e-65bb-4fbc-87b5-2fa49fd64f30",
+            "6dbbd447-dbcf-41d1-accd-a32faecb1d07"
+          ],
+          "similarity": 0.7948,
+          "action": "delete",
+          "target_id": "6dbbd447-dbcf-41d1-accd-a32faecb1d07",
+          "kept_id": "6e16440e-65bb-4fbc-87b5-2fa49fd64f30",
+          "reason": "Memory B duplicates identical lab values already present in Memory A."
+        },
+        {
+          "case_id": "CASE-015",
+          "pair": [
+            "96ce45ee-dab2-4a8d-b609-e92243c96342",
+            "efc68683-56ee-400c-a115-5862ce2d11a8"
+          ],
+          "similarity": 0.8377,
+          "action": "delete",
+          "target_id": "efc68683-56ee-400c-a115-5862ce2d11a8",
+          "kept_id": "96ce45ee-dab2-4a8d-b609-e92243c96342",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-016",
+          "pair": [
+            "a44f85bb-6690-4d70-a275-b67c3a07b174",
+            "a9993a54-e650-4fc1-9442-b8cee8a256ce"
+          ],
+          "similarity": 0.8581,
+          "action": "delete",
+          "target_id": "a9993a54-e650-4fc1-9442-b8cee8a256ce",
+          "kept_id": "a44f85bb-6690-4d70-a275-b67c3a07b174",
+          "reason": "Memory B duplicates the clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "3b5c7872-20dd-4a80-a75c-13ff76d774af",
+            "88535f50-db1e-43f4-9fbc-3a5dd4647273"
+          ],
+          "similarity": 0.8874,
+          "action": "delete",
+          "target_id": "88535f50-db1e-43f4-9fbc-3a5dd4647273",
+          "kept_id": "3b5c7872-20dd-4a80-a75c-13ff76d774af",
+          "reason": "Memory B duplicates the clinical facts of Memory A without adding new information."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "65b29ef3-8246-4d23-9879-50daa1c9ca5d",
+            "cf0866ae-6f52-4e4e-8424-fa02f52faa3b"
+          ],
+          "similarity": 0.7602,
+          "action": "delete",
+          "target_id": "cf0866ae-6f52-4e4e-8424-fa02f52faa3b",
+          "kept_id": "65b29ef3-8246-4d23-9879-50daa1c9ca5d",
+          "reason": "Memory B adds no new clinical facts."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "6cd2f07c-29cc-469b-be56-96c6a43d359c",
+            "8c86b9ac-2557-4b00-82b0-245809a8c566"
+          ],
+          "similarity": 0.9513,
+          "action": "delete",
+          "target_id": "8c86b9ac-2557-4b00-82b0-245809a8c566",
+          "kept_id": "6cd2f07c-29cc-469b-be56-96c6a43d359c",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "75dc07d7-0948-4214-839d-92d8af0d7853",
+            "489b3302-8b3c-4d19-a281-520ba6acfbee"
+          ],
+          "similarity": 0.926,
+          "action": "delete",
+          "target_id": "489b3302-8b3c-4d19-a281-520ba6acfbee",
+          "kept_id": "75dc07d7-0948-4214-839d-92d8af0d7853",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "f54fb6f2-dc10-4aac-804d-eacfc7eadd7b",
+            "7283fe5f-58ae-41dc-9cfe-d05000cbb59b"
+          ],
+          "similarity": 0.9474,
+          "action": "delete",
+          "target_id": "7283fe5f-58ae-41dc-9cfe-d05000cbb59b",
+          "kept_id": "f54fb6f2-dc10-4aac-804d-eacfc7eadd7b",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "fba42a1e-4110-4a15-a3dd-62ede939cc01",
+            "2db9eeea-ab2d-4b3a-9953-9e080a4be981"
+          ],
+          "similarity": 0.8175,
+          "action": "delete",
+          "target_id": "2db9eeea-ab2d-4b3a-9953-9e080a4be981",
+          "kept_id": "fba42a1e-4110-4a15-a3dd-62ede939cc01",
+          "reason": "Memory B duplicates identical clinical facts already in Memory A."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "6bd76cfa-29c4-45a7-b0bf-a1215610a042",
+            "b32cd753-421e-4978-a644-6f96ff27c0ae"
+          ],
+          "similarity": 0.8715,
+          "action": "delete",
+          "target_id": "b32cd753-421e-4978-a644-6f96ff27c0ae",
+          "kept_id": "6bd76cfa-29c4-45a7-b0bf-a1215610a042",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "deed5be1-a549-4557-9da9-1d7d47f0c998",
+            "8b5777ec-b395-48a5-a468-ad9fdb586d2b"
+          ],
+          "similarity": 0.9347,
+          "action": "delete",
+          "target_id": "8b5777ec-b395-48a5-a468-ad9fdb586d2b",
+          "kept_id": "deed5be1-a549-4557-9da9-1d7d47f0c998",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        }
+      ]
+    },
+    {
+      "budget_pct": 50,
+      "mode": "plain",
+      "is_mock": false,
+      "accuracy": 1.0,
+      "llm_accuracy": null,
+      "tokens_before": 1856,
+      "tokens_after": 1420,
+      "entries_before": 120,
+      "entries_after": 90,
+      "deletes": 24,
+      "merges": 6,
+      "rejected_merges": 0,
+      "budget_met": false,
+      "llm_stopped": false,
+      "actions": [
+        {
+          "case_id": "CASE-001",
+          "pair": [
+            "1662308d-00b5-4523-928d-ce46b61bf3d4",
+            "91e318fb-a2eb-410b-b7a1-4059383bb77e"
+          ],
+          "similarity": 0.9898,
+          "action": "delete",
+          "target_id": "91e318fb-a2eb-410b-b7a1-4059383bb77e",
+          "kept_id": "1662308d-00b5-4523-928d-ce46b61bf3d4",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "4a050d98-adfc-47db-a07f-d17a913d1851",
+            "9de05ff6-e019-43cb-bd24-7bbc7e3802c4"
+          ],
+          "similarity": 0.8111,
+          "action": "delete",
+          "target_id": "9de05ff6-e019-43cb-bd24-7bbc7e3802c4",
+          "kept_id": "4a050d98-adfc-47db-a07f-d17a913d1851",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "f2e1f9e6-b61a-46cf-9192-39f0a6830e88",
+            "7cf028b9-a29a-4482-baa8-ecc63c4b98dc"
+          ],
+          "similarity": 0.6704,
+          "action": "merge",
+          "new_id": "f2bfa93f-25c0-4221-9157-068252acf062",
+          "reason": "Memory B adds the reason for holding the medications in Memory A."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "707a7185-da87-467b-91c8-a044d0bbd7ed",
+            "72656fe5-f961-4a0e-bce5-abec1ecc1ae4"
+          ],
+          "similarity": 0.8501,
+          "action": "delete",
+          "target_id": "72656fe5-f961-4a0e-bce5-abec1ecc1ae4",
+          "kept_id": "707a7185-da87-467b-91c8-a044d0bbd7ed",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "e25271bc-bc48-46c7-a7fc-dd0fa7f71a21",
+            "65452a1a-564d-4020-8175-e4cc19d57e96"
+          ],
+          "similarity": 0.6734,
+          "action": "merge",
+          "new_id": "fbafe4c2-71dd-4dd1-be98-59eb20980e89",
+          "reason": "Combine treatment details and clinical outcome keeping all numbers and drugs."
+        },
+        {
+          "case_id": "CASE-004",
+          "pair": [
+            "5d2f8512-a346-4f75-ac41-f4d908180373",
+            "ea26806b-8364-4c20-afa7-3a9c4fc85b96"
+          ],
+          "similarity": 0.9612,
+          "action": "delete",
+          "target_id": "ea26806b-8364-4c20-afa7-3a9c4fc85b96",
+          "kept_id": "5d2f8512-a346-4f75-ac41-f4d908180373",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-005",
+          "pair": [
+            "1e073794-5884-4e02-b6ac-40d854449dcc",
+            "8f3c40ce-6818-435a-9570-88af548af6f3"
+          ],
+          "similarity": 0.8912,
+          "action": "delete",
+          "target_id": "8f3c40ce-6818-435a-9570-88af548af6f3",
+          "kept_id": "1e073794-5884-4e02-b6ac-40d854449dcc",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "230fe68e-40b0-4cb5-8d5d-1d9323e47d72",
+            "0d923be3-b34d-4298-8490-4dd965d00815"
+          ],
+          "similarity": 0.969,
+          "action": "delete",
+          "target_id": "0d923be3-b34d-4298-8490-4dd965d00815",
+          "kept_id": "230fe68e-40b0-4cb5-8d5d-1d9323e47d72",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "230fe68e-40b0-4cb5-8d5d-1d9323e47d72",
+            "eb4054f6-5594-461c-afc6-a1018fdb3b38"
+          ],
+          "similarity": 0.6676,
+          "action": "merge",
+          "new_id": "a1b832ad-bfaa-4a5c-8052-bb3c20ff26d4",
+          "reason": "Combine high trough level details with management plan holding dose 4."
+        },
+        {
+          "case_id": "CASE-007",
+          "pair": [
+            "bd0916da-7ae9-44e0-a6c3-179c02a14352",
+            "5d3df530-889d-449b-9d11-2fa55cf44d7a"
+          ],
+          "similarity": 0.8883,
+          "action": "delete",
+          "target_id": "5d3df530-889d-449b-9d11-2fa55cf44d7a",
+          "kept_id": "bd0916da-7ae9-44e0-a6c3-179c02a14352",
+          "reason": "Memory B is a duplicate of Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "96817d30-03f5-49bf-9f3c-56cef3b56cd3",
+            "af2dcfb6-639f-46cf-9f88-9239085bece3"
+          ],
+          "similarity": 0.8594,
+          "action": "delete",
+          "target_id": "af2dcfb6-639f-46cf-9f88-9239085bece3",
+          "kept_id": "96817d30-03f5-49bf-9f3c-56cef3b56cd3",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "9c16d386-ac2a-4531-b07b-9494141c0215",
+            "c6253711-5893-44a5-8ea0-265d4fa63afc"
+          ],
+          "similarity": 0.8337,
+          "action": "merge",
+          "new_id": "01eece10-45f5-4ae6-bd8e-686c233db54b",
+          "reason": "Memory B adds weight reduction fact to the drug regimen."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "01f45b99-7d8f-4b39-a032-d7377c196acc",
+            "3a15da9f-73ad-4bdc-b4cf-2bf4b7cae0ab"
+          ],
+          "similarity": 0.9329,
+          "action": "delete",
+          "target_id": "3a15da9f-73ad-4bdc-b4cf-2bf4b7cae0ab",
+          "kept_id": "01f45b99-7d8f-4b39-a032-d7377c196acc",
+          "reason": "Memory B duplicates clinical facts from Memory A."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "66a64983-cb44-41cf-954a-b81dba141acc",
+            "39e937a4-b7f6-4207-89f4-abc17c55971f"
+          ],
+          "similarity": 0.6565,
+          "action": "merge",
+          "new_id": "27185cf4-40f8-4df3-9234-99a255913c85",
+          "reason": "Both memories contain distinct clinical follow-up and dosing instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "2ab89df1-0a35-4a38-80b1-51e6ad2f73d0",
+            "07bc5152-7578-4764-bdf1-296684186fc0"
+          ],
+          "similarity": 0.8026,
+          "action": "nothing",
+          "reason": "Memories represent different clinical timelines and instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "5826c83e-cb00-4473-9d33-c6e90f89c936",
+            "372ef23e-4f46-418f-b65d-caa1d0dde732"
+          ],
+          "similarity": 0.7504,
+          "action": "delete",
+          "target_id": "372ef23e-4f46-418f-b65d-caa1d0dde732",
+          "kept_id": "5826c83e-cb00-4473-9d33-c6e90f89c936",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-011",
+          "pair": [
+            "6ca7d854-1b1f-4f1b-aad0-b654af520d0c",
+            "945d4a57-a499-4f7c-817e-a4198794c7ee"
+          ],
+          "similarity": 0.8779,
+          "action": "delete",
+          "target_id": "945d4a57-a499-4f7c-817e-a4198794c7ee",
+          "kept_id": "6ca7d854-1b1f-4f1b-aad0-b654af520d0c",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "5cf0dad3-62e9-46b0-9d5b-be223951ddac",
+            "cde9148d-2453-4723-a740-54bf8a7e1184"
+          ],
+          "similarity": 0.9451,
+          "action": "delete",
+          "target_id": "cde9148d-2453-4723-a740-54bf8a7e1184",
+          "kept_id": "5cf0dad3-62e9-46b0-9d5b-be223951ddac",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "289d0772-8ebc-42c2-a996-b064ea02eaa8",
+            "ff3f132c-d345-433e-b66f-9b8ca43ed643"
+          ],
+          "similarity": 0.7194,
+          "action": "nothing",
+          "reason": "Both memories contain distinct clinical instructions."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "7f9ffff6-8624-480c-a921-99980db93aa8",
+            "e6cb2dde-c511-42d5-ab7b-b4b3e53a850b"
+          ],
+          "similarity": 0.8957,
+          "action": "delete",
+          "target_id": "e6cb2dde-c511-42d5-ab7b-b4b3e53a850b",
+          "kept_id": "7f9ffff6-8624-480c-a921-99980db93aa8",
+          "reason": "Memory B duplicates clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "aee8fc4e-c185-4b3b-af7e-bdaec3117ef4",
+            "33acd0b0-7539-4559-a3d6-9f872dab38e6"
+          ],
+          "similarity": 0.7268,
+          "action": "merge",
+          "new_id": "b60467b0-0ccd-4b24-a86d-8c651c62570d",
+          "reason": "Both memories contain distinct clinical facts that should be combined."
+        },
+        {
+          "case_id": "CASE-014",
+          "pair": [
+            "9476c743-11dd-49e9-85aa-829fb17a5da5",
+            "620d31fd-09f2-4359-9816-6bc031eb0f18"
+          ],
+          "similarity": 0.7948,
+          "action": "delete",
+          "target_id": "620d31fd-09f2-4359-9816-6bc031eb0f18",
+          "kept_id": "9476c743-11dd-49e9-85aa-829fb17a5da5",
+          "reason": "Memory B adds no new clinical facts."
+        },
+        {
+          "case_id": "CASE-015",
+          "pair": [
+            "5ae3bb56-1a42-4a36-b1f7-976572ee9b5e",
+            "c2c7d31a-dc07-42a8-96ba-1ae29e332931"
+          ],
+          "similarity": 0.8377,
+          "action": "delete",
+          "target_id": "c2c7d31a-dc07-42a8-96ba-1ae29e332931",
+          "kept_id": "5ae3bb56-1a42-4a36-b1f7-976572ee9b5e",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-016",
+          "pair": [
+            "19b01106-7231-456e-92b1-1f4e87e5529e",
+            "33e97a63-cd95-474d-8973-358d5d8cd116"
+          ],
+          "similarity": 0.8581,
+          "action": "delete",
+          "target_id": "33e97a63-cd95-474d-8973-358d5d8cd116",
+          "kept_id": "19b01106-7231-456e-92b1-1f4e87e5529e",
+          "reason": "Memory B duplicates clinical facts of Memory A exactly."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "75e30183-7f2f-43a2-a8a7-df672ffe3bb4",
+            "93e21bdd-4aac-48d1-9797-dc610cf63527"
+          ],
+          "similarity": 0.8874,
+          "action": "delete",
+          "target_id": "93e21bdd-4aac-48d1-9797-dc610cf63527",
+          "kept_id": "75e30183-7f2f-43a2-a8a7-df672ffe3bb4",
+          "reason": "Memory B duplicates clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "0b040e9d-aa1c-4a18-9874-2a1f78b04b4d",
+            "058fca62-7221-4a25-a4f4-8766a0cbdd76"
+          ],
+          "similarity": 0.7602,
+          "action": "delete",
+          "target_id": "058fca62-7221-4a25-a4f4-8766a0cbdd76",
+          "kept_id": "0b040e9d-aa1c-4a18-9874-2a1f78b04b4d",
+          "reason": "Memory B contains identical clinical facts as Memory A."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "9cf05bfd-3e22-41ec-8412-d8a1a4353a95",
+            "d577a037-8d5a-4025-a756-dc7ca71daddb"
+          ],
+          "similarity": 0.9513,
+          "action": "delete",
+          "target_id": "d577a037-8d5a-4025-a756-dc7ca71daddb",
+          "kept_id": "9cf05bfd-3e22-41ec-8412-d8a1a4353a95",
+          "reason": "Memory B duplicates identical clinical facts already in Memory A."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "f74855df-8c00-4124-b3ef-264f06637985",
+            "6abe89f4-edad-4bfc-92de-63271fa533db"
+          ],
+          "similarity": 0.926,
+          "action": "delete",
+          "target_id": "6abe89f4-edad-4bfc-92de-63271fa533db",
+          "kept_id": "f74855df-8c00-4124-b3ef-264f06637985",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "e23d724e-34e6-45ba-ba77-c5e8d73be6f6",
+            "47b2c155-2f80-47b7-a770-70f0ec481405"
+          ],
+          "similarity": 0.9474,
+          "action": "delete",
+          "target_id": "47b2c155-2f80-47b7-a770-70f0ec481405",
+          "kept_id": "e23d724e-34e6-45ba-ba77-c5e8d73be6f6",
+          "reason": "Memory B duplicates the clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "0920b8ff-a9cf-43ee-a502-782df5c4adcf",
+            "bbd530e2-3af1-462c-af2e-5d46c69937ab"
+          ],
+          "similarity": 0.8175,
+          "action": "delete",
+          "target_id": "bbd530e2-3af1-462c-af2e-5d46c69937ab",
+          "kept_id": "0920b8ff-a9cf-43ee-a502-782df5c4adcf",
+          "reason": "Memory B duplicates the clinical facts of Memory A without adding new info."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "03d410b8-0052-4fa0-bda2-fbc6620db8f3",
+            "2cce4bae-65e3-4455-9e92-f142ce6a6cf1"
+          ],
+          "similarity": 0.9347,
+          "action": "delete",
+          "target_id": "2cce4bae-65e3-4455-9e92-f142ce6a6cf1",
+          "kept_id": "03d410b8-0052-4fa0-bda2-fbc6620db8f3",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "bb208884-252c-4d65-9b4b-a50c0acc8d46",
+            "24ee036f-2ea5-4948-b5d0-17967cd69732"
+          ],
+          "similarity": 0.8715,
+          "action": "delete",
+          "target_id": "24ee036f-2ea5-4948-b5d0-17967cd69732",
+          "kept_id": "bb208884-252c-4d65-9b4b-a50c0acc8d46",
+          "reason": "Memory B adds no new clinical facts compared to A."
+        }
+      ]
+    },
+    {
+      "budget_pct": 50,
+      "mode": "aware",
+      "is_mock": false,
+      "accuracy": 1.0,
+      "llm_accuracy": null,
+      "tokens_before": 1856,
+      "tokens_after": 1434,
+      "entries_before": 120,
+      "entries_after": 91,
+      "deletes": 24,
+      "merges": 5,
+      "rejected_merges": 0,
+      "budget_met": false,
+      "llm_stopped": false,
+      "actions": [
+        {
+          "case_id": "CASE-001",
+          "pair": [
+            "422e958f-a847-4772-9ad2-10a466cb1940",
+            "4e8352b2-ca03-4158-8f30-e42380c0224c"
+          ],
+          "similarity": 0.9898,
+          "action": "delete",
+          "target_id": "4e8352b2-ca03-4158-8f30-e42380c0224c",
+          "kept_id": "422e958f-a847-4772-9ad2-10a466cb1940",
+          "reason": "Memory B duplicates the clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "9113822f-5c12-48c8-a4f3-35308e22c174",
+            "f22a512e-5981-4b34-b8bb-abda5c73e6eb"
+          ],
+          "similarity": 0.8111,
+          "action": "delete",
+          "target_id": "f22a512e-5981-4b34-b8bb-abda5c73e6eb",
+          "kept_id": "9113822f-5c12-48c8-a4f3-35308e22c174",
+          "reason": "Memory B duplicates all clinical facts from Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "a5c6fd0f-bb43-4bc4-b685-3a39b1f1e086",
+            "beea42cc-70d5-40a0-bd62-d8c6aac0224c"
+          ],
+          "similarity": 0.6704,
+          "action": "nothing",
+          "reason": "Memories have conflicting instructions regarding Warfarin and Aspirin continuation."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "5d3b54cb-1de1-4dfc-b478-121a6b55845c",
+            "4d076906-b2a7-4146-bd25-80dd0e74bdf8"
+          ],
+          "similarity": 0.8501,
+          "action": "delete",
+          "target_id": "4d076906-b2a7-4146-bd25-80dd0e74bdf8",
+          "kept_id": "5d3b54cb-1de1-4dfc-b478-121a6b55845c",
+          "reason": "Memory B duplicates identical clinical facts already stated in Memory A."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "d67da526-9ab2-462f-8793-b0b383940021",
+            "4874790b-0b00-4a07-bb0e-fa1872cac7ad"
+          ],
+          "similarity": 0.6734,
+          "action": "merge",
+          "new_id": "a8873d46-5091-40e7-b914-afd05e0ce653",
+          "reason": "Both provide distinct clinical facts about Furosemide."
+        },
+        {
+          "case_id": "CASE-004",
+          "pair": [
+            "375adbe6-226f-4324-8a42-3f434df5658f",
+            "d4524006-25ac-411a-9d42-b85f1670f2cb"
+          ],
+          "similarity": 0.9612,
+          "action": "delete",
+          "target_id": "d4524006-25ac-411a-9d42-b85f1670f2cb",
+          "kept_id": "375adbe6-226f-4324-8a42-3f434df5658f",
+          "reason": "Memory B duplicates the exact clinical facts present in Memory A."
+        },
+        {
+          "case_id": "CASE-005",
+          "pair": [
+            "846f8dfc-f7d8-4506-89cd-4c8446923564",
+            "ac67856b-09d7-453b-8186-2274084c4809"
+          ],
+          "similarity": 0.8912,
+          "action": "delete",
+          "target_id": "ac67856b-09d7-453b-8186-2274084c4809",
+          "kept_id": "846f8dfc-f7d8-4506-89cd-4c8446923564",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "eceeb141-59cf-480f-a609-4789eebf13b0",
+            "bd1d69b2-f772-43c8-b389-9c5fb94d0172"
+          ],
+          "similarity": 0.969,
+          "action": "delete",
+          "target_id": "bd1d69b2-f772-43c8-b389-9c5fb94d0172",
+          "kept_id": "eceeb141-59cf-480f-a609-4789eebf13b0",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "eceeb141-59cf-480f-a609-4789eebf13b0",
+            "5141d0e0-73d9-4f4b-b636-2b86a9234830"
+          ],
+          "similarity": 0.6676,
+          "action": "merge",
+          "new_id": "eb64ae31-03e6-4195-9a6d-54db748fa3ff",
+          "reason": "Combined distinct clinical facts including drug level, dose, and management."
+        },
+        {
+          "case_id": "CASE-007",
+          "pair": [
+            "865c8b19-b0f9-4538-89e8-9b7396591bc7",
+            "2e9f8bba-142b-4116-bcf4-dc3b03abe57d"
+          ],
+          "similarity": 0.8883,
+          "action": "delete",
+          "target_id": "2e9f8bba-142b-4116-bcf4-dc3b03abe57d",
+          "kept_id": "865c8b19-b0f9-4538-89e8-9b7396591bc7",
+          "reason": "Memory B duplicates identical clinical facts already in Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "46934eda-dbf8-4b72-82c5-837439370ff2",
+            "c5ab544d-9653-4d1b-971c-2d6c3dbd5d1e"
+          ],
+          "similarity": 0.8594,
+          "action": "delete",
+          "target_id": "c5ab544d-9653-4d1b-971c-2d6c3dbd5d1e",
+          "kept_id": "46934eda-dbf8-4b72-82c5-837439370ff2",
+          "reason": "Memory B duplicates identical clinical facts already stated in Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "955e0783-98ab-41a2-bd1c-9b5062e100d8",
+            "c9229545-f08e-4f86-a063-422813dcd2de"
+          ],
+          "similarity": 0.8337,
+          "action": "merge",
+          "new_id": "34d48156-99a8-4814-8013-aad653d34dff",
+          "reason": "Combined drug regimen with weight reduction outcome."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "00c3689d-19fe-4de6-abf6-0cffb4f0c313",
+            "673c9496-dfdb-4312-b762-fb2192dd0758"
+          ],
+          "similarity": 0.9329,
+          "action": "delete",
+          "target_id": "673c9496-dfdb-4312-b762-fb2192dd0758",
+          "kept_id": "00c3689d-19fe-4de6-abf6-0cffb4f0c313",
+          "reason": "Memory B duplicates the clinical facts of Memory A without adding information."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "2b8ed55c-ebe8-488e-b04c-d4016fa16371",
+            "cfec32c4-9efe-4db8-a40c-b2ff0bd049bb"
+          ],
+          "similarity": 0.6565,
+          "action": "merge",
+          "new_id": "dc1819cb-26b0-42c3-857d-759a5d5d5705",
+          "reason": "Combines dosage increase and follow-up lab instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "c1204b10-3819-47d6-ad98-f549ed6874cf",
+            "b270662c-1d70-46ae-9d11-a1afa6aa07ee"
+          ],
+          "similarity": 0.8026,
+          "action": "nothing",
+          "reason": "Memories represent sequential clinical updates and conflict in medication instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "03e1bbc9-12a5-4ec9-ba82-0827bb1c565e",
+            "468d827c-578a-4621-bcb0-3d6e5182656b"
+          ],
+          "similarity": 0.7504,
+          "action": "delete",
+          "target_id": "468d827c-578a-4621-bcb0-3d6e5182656b",
+          "kept_id": "03e1bbc9-12a5-4ec9-ba82-0827bb1c565e",
+          "reason": "Memory B duplicates clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-011",
+          "pair": [
+            "2d5134e3-b5b7-41d1-899e-955809b28074",
+            "02780edd-8d2c-4f9d-a512-279dabf85561"
+          ],
+          "similarity": 0.8779,
+          "action": "delete",
+          "target_id": "02780edd-8d2c-4f9d-a512-279dabf85561",
+          "kept_id": "2d5134e3-b5b7-41d1-899e-955809b28074",
+          "reason": "Memory B duplicates clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "983b28ef-5a0a-4227-9a46-da39856bb965",
+            "9fa6b599-4747-4221-befd-1aaf369118e4"
+          ],
+          "similarity": 0.9451,
+          "action": "delete",
+          "target_id": "9fa6b599-4747-4221-befd-1aaf369118e4",
+          "kept_id": "983b28ef-5a0a-4227-9a46-da39856bb965",
+          "reason": "Memory B contains duplicate clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "6cf6d6c6-ac08-4c9f-a210-bbe5104906a6",
+            "25097f96-533e-4a64-a2fc-abf67d9436ff"
+          ],
+          "similarity": 0.7194,
+          "action": "nothing",
+          "reason": "Both memories provide distinct clinical facts regarding Warfarin management."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "034e24a4-f104-4bab-81d9-ea3fbcfac04e",
+            "698e4ff9-3dd7-47d9-867e-d31f8d396594"
+          ],
+          "similarity": 0.8957,
+          "action": "delete",
+          "target_id": "698e4ff9-3dd7-47d9-867e-d31f8d396594",
+          "kept_id": "034e24a4-f104-4bab-81d9-ea3fbcfac04e",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "4a6a78f4-38b7-4fa4-b389-6600502db6b4",
+            "4797eedc-2599-4448-ab40-08d56839465b"
+          ],
+          "similarity": 0.7268,
+          "action": "merge",
+          "new_id": "87db7ec5-38ab-4d94-b01b-7aca79fb0400",
+          "reason": "Both have distinct related facts that need to be preserved."
+        },
+        {
+          "case_id": "CASE-014",
+          "pair": [
+            "fbdc8245-5315-4c6b-a9d1-4b0df4e3dac2",
+            "60c668f0-3ff8-4027-8b42-cab3d80df433"
+          ],
+          "similarity": 0.7948,
+          "action": "delete",
+          "target_id": "60c668f0-3ff8-4027-8b42-cab3d80df433",
+          "kept_id": "fbdc8245-5315-4c6b-a9d1-4b0df4e3dac2",
+          "reason": "Memory B duplicates identical lab values already present in Memory A."
+        },
+        {
+          "case_id": "CASE-015",
+          "pair": [
+            "f91d410b-bf86-4819-b83e-666a83885292",
+            "c0a440a4-6017-4afa-bd20-e330b96936be"
+          ],
+          "similarity": 0.8377,
+          "action": "delete",
+          "target_id": "c0a440a4-6017-4afa-bd20-e330b96936be",
+          "kept_id": "f91d410b-bf86-4819-b83e-666a83885292",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-016",
+          "pair": [
+            "b536f3fe-b388-47eb-9937-44d4d1807436",
+            "d9382824-a934-44f2-8c6d-245d676cfaa7"
+          ],
+          "similarity": 0.8581,
+          "action": "delete",
+          "target_id": "d9382824-a934-44f2-8c6d-245d676cfaa7",
+          "kept_id": "b536f3fe-b388-47eb-9937-44d4d1807436",
+          "reason": "Memory B duplicates the clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "3ab0236c-ff41-4d33-97c5-1a518d04afa0",
+            "d07f7694-2212-4fd2-9b09-4363d298dde6"
+          ],
+          "similarity": 0.8874,
+          "action": "delete",
+          "target_id": "d07f7694-2212-4fd2-9b09-4363d298dde6",
+          "kept_id": "3ab0236c-ff41-4d33-97c5-1a518d04afa0",
+          "reason": "Memory B duplicates the clinical facts of Memory A without adding new information."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "f56aec55-481c-42f9-8e59-30d504e5522b",
+            "5ecc0a5b-3b79-4527-a180-0c7c9a45420a"
+          ],
+          "similarity": 0.7602,
+          "action": "delete",
+          "target_id": "5ecc0a5b-3b79-4527-a180-0c7c9a45420a",
+          "kept_id": "f56aec55-481c-42f9-8e59-30d504e5522b",
+          "reason": "Memory B adds no new clinical facts."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "d88b6402-1527-4c5a-9398-8d81f54b9c5b",
+            "a6390ca6-d76e-449e-9d70-635abc3e8c40"
+          ],
+          "similarity": 0.9513,
+          "action": "delete",
+          "target_id": "a6390ca6-d76e-449e-9d70-635abc3e8c40",
+          "kept_id": "d88b6402-1527-4c5a-9398-8d81f54b9c5b",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "d7787a1d-0136-42b6-8bbb-adb66483da4b",
+            "92cc7f43-1d98-4703-8f5b-e7f3966f8372"
+          ],
+          "similarity": 0.926,
+          "action": "delete",
+          "target_id": "92cc7f43-1d98-4703-8f5b-e7f3966f8372",
+          "kept_id": "d7787a1d-0136-42b6-8bbb-adb66483da4b",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "1b77f51e-7a0e-4b03-8df6-0ded30510b15",
+            "3197c60a-3684-4128-840a-8435fdc07e6c"
+          ],
+          "similarity": 0.9474,
+          "action": "delete",
+          "target_id": "3197c60a-3684-4128-840a-8435fdc07e6c",
+          "kept_id": "1b77f51e-7a0e-4b03-8df6-0ded30510b15",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "d00d0cab-79b6-49f9-9b02-5e390b0b26f0",
+            "4c193cde-9e61-4d6a-98f4-6b395bfeb88c"
+          ],
+          "similarity": 0.8175,
+          "action": "delete",
+          "target_id": "4c193cde-9e61-4d6a-98f4-6b395bfeb88c",
+          "kept_id": "d00d0cab-79b6-49f9-9b02-5e390b0b26f0",
+          "reason": "Memory B duplicates identical clinical facts already in Memory A."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "ff18abb4-f585-4e6d-91e0-4145a473b1c9",
+            "bc9b6497-0b1d-4d7a-a070-620100f99f80"
+          ],
+          "similarity": 0.8715,
+          "action": "delete",
+          "target_id": "bc9b6497-0b1d-4d7a-a070-620100f99f80",
+          "kept_id": "ff18abb4-f585-4e6d-91e0-4145a473b1c9",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "8f92009a-be81-4de9-aa94-99391e8797fc",
+            "149ace32-1eb6-47b9-b94d-966760165e12"
+          ],
+          "similarity": 0.9347,
+          "action": "delete",
+          "target_id": "149ace32-1eb6-47b9-b94d-966760165e12",
+          "kept_id": "8f92009a-be81-4de9-aa94-99391e8797fc",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        }
+      ]
+    },
+    {
+      "budget_pct": 30,
+      "mode": "plain",
+      "is_mock": false,
+      "accuracy": 1.0,
+      "llm_accuracy": null,
+      "tokens_before": 1856,
+      "tokens_after": 1420,
+      "entries_before": 120,
+      "entries_after": 90,
+      "deletes": 24,
+      "merges": 6,
+      "rejected_merges": 0,
+      "budget_met": false,
+      "llm_stopped": false,
+      "actions": [
+        {
+          "case_id": "CASE-001",
+          "pair": [
+            "b2c51a73-8e40-4578-8b1c-4631a696ab9e",
+            "25a1130a-c515-46e4-a85e-3868c4572ae5"
+          ],
+          "similarity": 0.9898,
+          "action": "delete",
+          "target_id": "25a1130a-c515-46e4-a85e-3868c4572ae5",
+          "kept_id": "b2c51a73-8e40-4578-8b1c-4631a696ab9e",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "db98950b-d875-4edc-8105-311728e7b966",
+            "fa40b17d-1558-4f2b-a51c-a830b37391c4"
+          ],
+          "similarity": 0.8111,
+          "action": "delete",
+          "target_id": "fa40b17d-1558-4f2b-a51c-a830b37391c4",
+          "kept_id": "db98950b-d875-4edc-8105-311728e7b966",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "2af22a3c-dc09-494f-91be-b4514aa5264c",
+            "63ad45d6-aec0-43fb-9fa6-31c9885688bd"
+          ],
+          "similarity": 0.6704,
+          "action": "merge",
+          "new_id": "ff14f5f9-67b5-46e4-b8cc-b1ecc58ebdc4",
+          "reason": "Memory B adds the reason for holding the medications in Memory A."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "2e9bb536-f8fb-481f-97d5-ab773a972dad",
+            "68819707-c4a7-4ee2-b711-0be64867d59b"
+          ],
+          "similarity": 0.8501,
+          "action": "delete",
+          "target_id": "68819707-c4a7-4ee2-b711-0be64867d59b",
+          "kept_id": "2e9bb536-f8fb-481f-97d5-ab773a972dad",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "1ee3efc6-836f-4a3f-9574-28438e646457",
+            "64b36efb-ad9c-47d1-a2d0-c93718d516f5"
+          ],
+          "similarity": 0.6734,
+          "action": "merge",
+          "new_id": "2bb02d88-32f1-4b75-a5a6-837669dc1c8f",
+          "reason": "Combine treatment details and clinical outcome keeping all numbers and drugs."
+        },
+        {
+          "case_id": "CASE-004",
+          "pair": [
+            "a346ddd5-b0f5-4e80-9249-951965302f4a",
+            "dec1b907-af06-470e-a02d-8373f6045eb1"
+          ],
+          "similarity": 0.9612,
+          "action": "delete",
+          "target_id": "dec1b907-af06-470e-a02d-8373f6045eb1",
+          "kept_id": "a346ddd5-b0f5-4e80-9249-951965302f4a",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-005",
+          "pair": [
+            "d654d0f5-da12-4fce-92c6-82e78fbe159b",
+            "f61d2c54-45ea-4143-af8f-f27da29fcd01"
+          ],
+          "similarity": 0.8912,
+          "action": "delete",
+          "target_id": "f61d2c54-45ea-4143-af8f-f27da29fcd01",
+          "kept_id": "d654d0f5-da12-4fce-92c6-82e78fbe159b",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "326796a4-e812-4508-9469-31fd462be468",
+            "8172cecd-432c-407c-bd20-28f1e98dfda5"
+          ],
+          "similarity": 0.969,
+          "action": "delete",
+          "target_id": "8172cecd-432c-407c-bd20-28f1e98dfda5",
+          "kept_id": "326796a4-e812-4508-9469-31fd462be468",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "326796a4-e812-4508-9469-31fd462be468",
+            "8b6e9f83-bce0-40c0-9cca-e06051dc4634"
+          ],
+          "similarity": 0.6676,
+          "action": "merge",
+          "new_id": "36c1dd0b-2720-4987-8b90-50fabc671669",
+          "reason": "Combine high trough level details with management plan holding dose 4."
+        },
+        {
+          "case_id": "CASE-007",
+          "pair": [
+            "1c06a63e-323a-4952-8d5b-f129c574682f",
+            "a12281cc-bef6-4a28-9f40-9b75184ce7bf"
+          ],
+          "similarity": 0.8883,
+          "action": "delete",
+          "target_id": "a12281cc-bef6-4a28-9f40-9b75184ce7bf",
+          "kept_id": "1c06a63e-323a-4952-8d5b-f129c574682f",
+          "reason": "Memory B is a duplicate of Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "986a6f86-e28f-416e-aa0b-52d2c9154ddd",
+            "a04e4068-7084-44e9-8c5b-fc76d912a678"
+          ],
+          "similarity": 0.8594,
+          "action": "delete",
+          "target_id": "a04e4068-7084-44e9-8c5b-fc76d912a678",
+          "kept_id": "986a6f86-e28f-416e-aa0b-52d2c9154ddd",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "a607dd2d-2b93-40c8-bf3a-e043c63fc594",
+            "f0a90f16-21dc-4682-96da-16c607bf16e7"
+          ],
+          "similarity": 0.8337,
+          "action": "merge",
+          "new_id": "d50061c9-8a0c-4b0c-8638-da3bdba37a91",
+          "reason": "Memory B adds weight reduction fact to the drug regimen."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "54113fc3-1319-4125-a8bb-0a92c046c7de",
+            "f75a4c4d-5b67-4bab-b415-84f5aaa13a67"
+          ],
+          "similarity": 0.9329,
+          "action": "delete",
+          "target_id": "f75a4c4d-5b67-4bab-b415-84f5aaa13a67",
+          "kept_id": "54113fc3-1319-4125-a8bb-0a92c046c7de",
+          "reason": "Memory B duplicates clinical facts from Memory A."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "51cb995e-7992-4818-9443-633c1af75bb5",
+            "17d8ff1f-4bf2-41a6-9361-7b0d80eeb5bd"
+          ],
+          "similarity": 0.6565,
+          "action": "merge",
+          "new_id": "5e54789a-3683-4c53-961b-92bc42f92a3b",
+          "reason": "Both memories contain distinct clinical follow-up and dosing instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "3adaa59d-e270-4761-810c-5acb51ea36de",
+            "46854a00-c713-4c56-ac14-782841a2faa1"
+          ],
+          "similarity": 0.8026,
+          "action": "nothing",
+          "reason": "Memories represent different clinical timelines and instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "4f18dc11-a8c7-4015-800d-5b75d2d29e89",
+            "bdecdd70-c26e-4302-92b4-f719feb576a9"
+          ],
+          "similarity": 0.7504,
+          "action": "delete",
+          "target_id": "bdecdd70-c26e-4302-92b4-f719feb576a9",
+          "kept_id": "4f18dc11-a8c7-4015-800d-5b75d2d29e89",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-011",
+          "pair": [
+            "62238bd6-b4e1-421d-82e1-631f4919f3ee",
+            "14523421-4b5c-4d37-8619-efe690aadd7a"
+          ],
+          "similarity": 0.8779,
+          "action": "delete",
+          "target_id": "14523421-4b5c-4d37-8619-efe690aadd7a",
+          "kept_id": "62238bd6-b4e1-421d-82e1-631f4919f3ee",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "bdfe227b-49a9-4b26-96a3-788a6984ef01",
+            "61bb3a94-ab53-4b2f-a956-46f359f8969e"
+          ],
+          "similarity": 0.9451,
+          "action": "delete",
+          "target_id": "61bb3a94-ab53-4b2f-a956-46f359f8969e",
+          "kept_id": "bdfe227b-49a9-4b26-96a3-788a6984ef01",
+          "reason": "Memory B duplicates identical clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "15586194-7600-442d-aa3a-bfbfc813dbfb",
+            "8ddc82b6-fa60-462e-bd16-0fe447571c58"
+          ],
+          "similarity": 0.7194,
+          "action": "nothing",
+          "reason": "Both memories contain distinct clinical instructions."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "0ad3dcb2-80cd-43ff-a105-cf9c02e68f6a",
+            "e2e8753f-ff7e-41af-8504-29e76c845b5a"
+          ],
+          "similarity": 0.8957,
+          "action": "delete",
+          "target_id": "e2e8753f-ff7e-41af-8504-29e76c845b5a",
+          "kept_id": "0ad3dcb2-80cd-43ff-a105-cf9c02e68f6a",
+          "reason": "Memory B duplicates clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "34c76f3b-4457-45d0-948a-dfdf8b5215d3",
+            "0e7d0da6-4699-4a97-a399-f1844ef47dd8"
+          ],
+          "similarity": 0.7268,
+          "action": "merge",
+          "new_id": "f7ee8097-30d7-4afa-b88b-9bd183818f5d",
+          "reason": "Both memories contain distinct clinical facts that should be combined."
+        },
+        {
+          "case_id": "CASE-014",
+          "pair": [
+            "14fc5898-79f2-464e-95a3-44c81c890cce",
+            "58dd337d-0019-4944-b89a-f712da53905c"
+          ],
+          "similarity": 0.7948,
+          "action": "delete",
+          "target_id": "58dd337d-0019-4944-b89a-f712da53905c",
+          "kept_id": "14fc5898-79f2-464e-95a3-44c81c890cce",
+          "reason": "Memory B adds no new clinical facts."
+        },
+        {
+          "case_id": "CASE-015",
+          "pair": [
+            "84d71348-e284-4c21-9768-af6df704d12b",
+            "cf622fa1-2474-43b1-b1c4-9e6db80c50ec"
+          ],
+          "similarity": 0.8377,
+          "action": "delete",
+          "target_id": "cf622fa1-2474-43b1-b1c4-9e6db80c50ec",
+          "kept_id": "84d71348-e284-4c21-9768-af6df704d12b",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-016",
+          "pair": [
+            "c064e614-2082-44f3-bdee-03d765362853",
+            "635e4555-8a4f-41ce-874c-45a2f89300d3"
+          ],
+          "similarity": 0.8581,
+          "action": "delete",
+          "target_id": "635e4555-8a4f-41ce-874c-45a2f89300d3",
+          "kept_id": "c064e614-2082-44f3-bdee-03d765362853",
+          "reason": "Memory B duplicates clinical facts of Memory A exactly."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "7a03c3e2-1102-4d13-a749-c89dda053087",
+            "ad21ffde-0f15-4cdc-ac17-93a1ecb2e097"
+          ],
+          "similarity": 0.8874,
+          "action": "delete",
+          "target_id": "ad21ffde-0f15-4cdc-ac17-93a1ecb2e097",
+          "kept_id": "7a03c3e2-1102-4d13-a749-c89dda053087",
+          "reason": "Memory B duplicates clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "0d17e492-89db-4e7c-83bf-c3aaba220b5e",
+            "4b8e9bfb-37b6-4cde-8b16-cff728c55d16"
+          ],
+          "similarity": 0.7602,
+          "action": "delete",
+          "target_id": "4b8e9bfb-37b6-4cde-8b16-cff728c55d16",
+          "kept_id": "0d17e492-89db-4e7c-83bf-c3aaba220b5e",
+          "reason": "Memory B contains identical clinical facts as Memory A."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "0a6a0641-b4d3-49b2-9df2-ae8f43c23e1f",
+            "aecbb626-1a41-4787-9643-e8563ec210f8"
+          ],
+          "similarity": 0.9513,
+          "action": "delete",
+          "target_id": "aecbb626-1a41-4787-9643-e8563ec210f8",
+          "kept_id": "0a6a0641-b4d3-49b2-9df2-ae8f43c23e1f",
+          "reason": "Memory B duplicates identical clinical facts already in Memory A."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "d1e7857a-2e6f-4874-8f46-52a7dd0b5339",
+            "0574232a-d98d-4866-bd8a-9b44ce5aa579"
+          ],
+          "similarity": 0.926,
+          "action": "delete",
+          "target_id": "0574232a-d98d-4866-bd8a-9b44ce5aa579",
+          "kept_id": "d1e7857a-2e6f-4874-8f46-52a7dd0b5339",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "b2862545-8657-49a8-8e4d-ec10d0906751",
+            "1dbcd43d-76c0-4d64-8874-a75d2cb719f3"
+          ],
+          "similarity": 0.9474,
+          "action": "delete",
+          "target_id": "1dbcd43d-76c0-4d64-8874-a75d2cb719f3",
+          "kept_id": "b2862545-8657-49a8-8e4d-ec10d0906751",
+          "reason": "Memory B duplicates the clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "49b716c1-79b9-40f6-9c89-b319bd191c21",
+            "c51627db-4c61-4bd7-8e5f-a70d2584cc5f"
+          ],
+          "similarity": 0.8175,
+          "action": "delete",
+          "target_id": "c51627db-4c61-4bd7-8e5f-a70d2584cc5f",
+          "kept_id": "49b716c1-79b9-40f6-9c89-b319bd191c21",
+          "reason": "Memory B duplicates the clinical facts of Memory A without adding new info."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "a6939696-39e8-432f-8873-4f74adb440fa",
+            "ecc00653-e04c-409a-8be6-9d05e1e021bc"
+          ],
+          "similarity": 0.9347,
+          "action": "delete",
+          "target_id": "ecc00653-e04c-409a-8be6-9d05e1e021bc",
+          "kept_id": "a6939696-39e8-432f-8873-4f74adb440fa",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "a4f2ca96-538d-4e65-9f18-551fbae30ce5",
+            "134979f2-2719-4452-9142-b0dbbacc3387"
+          ],
+          "similarity": 0.8715,
+          "action": "delete",
+          "target_id": "134979f2-2719-4452-9142-b0dbbacc3387",
+          "kept_id": "a4f2ca96-538d-4e65-9f18-551fbae30ce5",
+          "reason": "Memory B adds no new clinical facts compared to A."
+        }
+      ]
+    },
+    {
+      "budget_pct": 30,
+      "mode": "aware",
+      "is_mock": false,
+      "accuracy": 1.0,
+      "llm_accuracy": null,
+      "tokens_before": 1856,
+      "tokens_after": 1434,
+      "entries_before": 120,
+      "entries_after": 91,
+      "deletes": 24,
+      "merges": 5,
+      "rejected_merges": 0,
+      "budget_met": false,
+      "llm_stopped": false,
+      "actions": [
+        {
+          "case_id": "CASE-001",
+          "pair": [
+            "4e26d0d8-649d-4346-ad02-8fd403bf8624",
+            "322f243c-ea0e-48d0-a092-79a86b5142fb"
+          ],
+          "similarity": 0.9898,
+          "action": "delete",
+          "target_id": "322f243c-ea0e-48d0-a092-79a86b5142fb",
+          "kept_id": "4e26d0d8-649d-4346-ad02-8fd403bf8624",
+          "reason": "Memory B duplicates the clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "bd3040dc-05ae-485d-abe9-814e816fa3a0",
+            "e9e90456-e2ca-4d14-a7e0-c4ac972c67a1"
+          ],
+          "similarity": 0.8111,
+          "action": "delete",
+          "target_id": "e9e90456-e2ca-4d14-a7e0-c4ac972c67a1",
+          "kept_id": "bd3040dc-05ae-485d-abe9-814e816fa3a0",
+          "reason": "Memory B duplicates all clinical facts from Memory A."
+        },
+        {
+          "case_id": "CASE-002",
+          "pair": [
+            "5bdc3d58-21dd-4938-bea7-08919b567c10",
+            "e2674e9e-f02a-4997-9bfd-2690528bd7f0"
+          ],
+          "similarity": 0.6704,
+          "action": "nothing",
+          "reason": "Memories have conflicting instructions regarding Warfarin and Aspirin continuation."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "c76c2d14-5ecb-4fd2-877a-859a64146692",
+            "9a4c3f47-9daa-4173-8074-651dc316fd69"
+          ],
+          "similarity": 0.8501,
+          "action": "delete",
+          "target_id": "9a4c3f47-9daa-4173-8074-651dc316fd69",
+          "kept_id": "c76c2d14-5ecb-4fd2-877a-859a64146692",
+          "reason": "Memory B duplicates identical clinical facts already stated in Memory A."
+        },
+        {
+          "case_id": "CASE-003",
+          "pair": [
+            "0db5a5e2-4ae1-4469-8534-30a4d41520b7",
+            "31ca28d8-ea8b-4b43-b834-4ae27e051c89"
+          ],
+          "similarity": 0.6734,
+          "action": "merge",
+          "new_id": "d0d6f5e5-b241-4054-aeae-113ab780e568",
+          "reason": "Both provide distinct clinical facts about Furosemide."
+        },
+        {
+          "case_id": "CASE-004",
+          "pair": [
+            "300522c4-045c-4ebb-ac59-e9c573b55c97",
+            "88ef5e0c-ba8d-4a4c-a280-ac6ebdbe1110"
+          ],
+          "similarity": 0.9612,
+          "action": "delete",
+          "target_id": "88ef5e0c-ba8d-4a4c-a280-ac6ebdbe1110",
+          "kept_id": "300522c4-045c-4ebb-ac59-e9c573b55c97",
+          "reason": "Memory B duplicates the exact clinical facts present in Memory A."
+        },
+        {
+          "case_id": "CASE-005",
+          "pair": [
+            "2746fc9b-9f6c-4fe7-b8fe-d71f6e60353f",
+            "e30281c6-0a63-4e8f-813c-169dd9e17bf8"
+          ],
+          "similarity": 0.8912,
+          "action": "delete",
+          "target_id": "e30281c6-0a63-4e8f-813c-169dd9e17bf8",
+          "kept_id": "2746fc9b-9f6c-4fe7-b8fe-d71f6e60353f",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "f3d036ae-0238-4bbd-ae0f-668e35b68a67",
+            "2f16ee21-e9cf-4162-945f-7fb517c7e009"
+          ],
+          "similarity": 0.969,
+          "action": "delete",
+          "target_id": "2f16ee21-e9cf-4162-945f-7fb517c7e009",
+          "kept_id": "f3d036ae-0238-4bbd-ae0f-668e35b68a67",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-006",
+          "pair": [
+            "f3d036ae-0238-4bbd-ae0f-668e35b68a67",
+            "919c774a-271b-4f0e-8128-c72b76d58224"
+          ],
+          "similarity": 0.6676,
+          "action": "merge",
+          "new_id": "ce4569c5-273e-4c86-8f46-9c9129339fa6",
+          "reason": "Combined distinct clinical facts including drug level, dose, and management."
+        },
+        {
+          "case_id": "CASE-007",
+          "pair": [
+            "c96f4a7b-45a8-4067-8fca-9e74b3887cfa",
+            "387fb640-72a6-4024-a703-698ab5236342"
+          ],
+          "similarity": 0.8883,
+          "action": "delete",
+          "target_id": "387fb640-72a6-4024-a703-698ab5236342",
+          "kept_id": "c96f4a7b-45a8-4067-8fca-9e74b3887cfa",
+          "reason": "Memory B duplicates identical clinical facts already in Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "be63d68c-6aad-42c8-9ef9-34894d9a9bde",
+            "849a4866-c662-43ca-b679-a9a5364a91bb"
+          ],
+          "similarity": 0.8594,
+          "action": "delete",
+          "target_id": "849a4866-c662-43ca-b679-a9a5364a91bb",
+          "kept_id": "be63d68c-6aad-42c8-9ef9-34894d9a9bde",
+          "reason": "Memory B duplicates identical clinical facts already stated in Memory A."
+        },
+        {
+          "case_id": "CASE-008",
+          "pair": [
+            "cd6a287e-9e2f-4f96-9146-9bce77f4f238",
+            "f170442a-fba6-4d57-ad5d-529ae0b9f13c"
+          ],
+          "similarity": 0.8337,
+          "action": "merge",
+          "new_id": "ca578615-916d-4326-9a63-17622337c616",
+          "reason": "Combined drug regimen with weight reduction outcome."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "62658d2a-1376-41e0-aa2d-73e181aeaa94",
+            "0b5acadb-893d-4ac3-9c5a-4edeed767121"
+          ],
+          "similarity": 0.9329,
+          "action": "delete",
+          "target_id": "0b5acadb-893d-4ac3-9c5a-4edeed767121",
+          "kept_id": "62658d2a-1376-41e0-aa2d-73e181aeaa94",
+          "reason": "Memory B duplicates the clinical facts of Memory A without adding information."
+        },
+        {
+          "case_id": "CASE-009",
+          "pair": [
+            "734eb02a-3740-4b1c-b429-dc947a7debdd",
+            "972395fe-fec8-4e91-904b-9bc24195f52d"
+          ],
+          "similarity": 0.6565,
+          "action": "merge",
+          "new_id": "e64c8e24-fb34-4507-a467-e7fcbff74810",
+          "reason": "Combines dosage increase and follow-up lab instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "3b4722cd-4f19-4c06-b27c-82940ef403d9",
+            "59691697-a2e3-42f1-80b3-59003ab2ad8c"
+          ],
+          "similarity": 0.8026,
+          "action": "nothing",
+          "reason": "Memories represent sequential clinical updates and conflict in medication instructions."
+        },
+        {
+          "case_id": "CASE-010",
+          "pair": [
+            "9607840a-c3c3-49f8-b672-5359ca7eebdd",
+            "b57c46ba-5e3b-4334-b685-70c3816d6f7a"
+          ],
+          "similarity": 0.7504,
+          "action": "delete",
+          "target_id": "b57c46ba-5e3b-4334-b685-70c3816d6f7a",
+          "kept_id": "9607840a-c3c3-49f8-b672-5359ca7eebdd",
+          "reason": "Memory B duplicates clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-011",
+          "pair": [
+            "b8237fdb-25bc-4193-8b3b-e848950bd4cf",
+            "ef929288-a047-4cba-aa27-ee9032cdd3e4"
+          ],
+          "similarity": 0.8779,
+          "action": "delete",
+          "target_id": "ef929288-a047-4cba-aa27-ee9032cdd3e4",
+          "kept_id": "b8237fdb-25bc-4193-8b3b-e848950bd4cf",
+          "reason": "Memory B duplicates clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "d84a2ff9-69a5-4c1b-8c13-49124c94f2a7",
+            "cfc9adf5-9d74-46ed-8d9a-0a584ef6ea67"
+          ],
+          "similarity": 0.9451,
+          "action": "delete",
+          "target_id": "cfc9adf5-9d74-46ed-8d9a-0a584ef6ea67",
+          "kept_id": "d84a2ff9-69a5-4c1b-8c13-49124c94f2a7",
+          "reason": "Memory B contains duplicate clinical facts already present in Memory A."
+        },
+        {
+          "case_id": "CASE-012",
+          "pair": [
+            "8c051e1a-41b7-44ba-bbe1-c1fde51911b1",
+            "0945e85c-a92c-4de1-9927-843ded8ccbe5"
+          ],
+          "similarity": 0.7194,
+          "action": "nothing",
+          "reason": "Both memories provide distinct clinical facts regarding Warfarin management."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "b6688fe6-e9bb-4c71-81fc-e9d25bc7ec82",
+            "f5df864c-437f-40d1-be97-444f54d030ad"
+          ],
+          "similarity": 0.8957,
+          "action": "delete",
+          "target_id": "f5df864c-437f-40d1-be97-444f54d030ad",
+          "kept_id": "b6688fe6-e9bb-4c71-81fc-e9d25bc7ec82",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-013",
+          "pair": [
+            "5a5bbc50-b5c2-44b6-ac4e-b9fa3c80ddad",
+            "4c91076e-984a-48c9-bfc8-571273460203"
+          ],
+          "similarity": 0.7268,
+          "action": "merge",
+          "new_id": "90125ed2-0fe3-4102-bc42-c9f6657fc304",
+          "reason": "Both have distinct related facts that need to be preserved."
+        },
+        {
+          "case_id": "CASE-014",
+          "pair": [
+            "ff210f5a-cbf8-4233-815c-df928f29ad7f",
+            "1e23f819-0e82-4aa4-89ce-fbdfc8e92bbb"
+          ],
+          "similarity": 0.7948,
+          "action": "delete",
+          "target_id": "1e23f819-0e82-4aa4-89ce-fbdfc8e92bbb",
+          "kept_id": "ff210f5a-cbf8-4233-815c-df928f29ad7f",
+          "reason": "Memory B duplicates identical lab values already present in Memory A."
+        },
+        {
+          "case_id": "CASE-015",
+          "pair": [
+            "ea496d9d-591d-43a2-b442-393daa02ed50",
+            "85fb141f-e19a-4f0b-96b8-bfd79deacd2b"
+          ],
+          "similarity": 0.8377,
+          "action": "delete",
+          "target_id": "85fb141f-e19a-4f0b-96b8-bfd79deacd2b",
+          "kept_id": "ea496d9d-591d-43a2-b442-393daa02ed50",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-016",
+          "pair": [
+            "184e64aa-52b5-43f8-91cb-0ebfb6d6c083",
+            "32d509d7-d07b-4fe5-98c9-076cc041e4be"
+          ],
+          "similarity": 0.8581,
+          "action": "delete",
+          "target_id": "32d509d7-d07b-4fe5-98c9-076cc041e4be",
+          "kept_id": "184e64aa-52b5-43f8-91cb-0ebfb6d6c083",
+          "reason": "Memory B duplicates the clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "50fe13f3-15a3-47fb-a4c6-efbf67ffc286",
+            "29be683b-6dfa-4cbc-a988-642261303198"
+          ],
+          "similarity": 0.8874,
+          "action": "delete",
+          "target_id": "29be683b-6dfa-4cbc-a988-642261303198",
+          "kept_id": "50fe13f3-15a3-47fb-a4c6-efbf67ffc286",
+          "reason": "Memory B duplicates the clinical facts of Memory A without adding new information."
+        },
+        {
+          "case_id": "CASE-017",
+          "pair": [
+            "6f93a6cb-fa8e-43d8-805d-4fd5ffc4c68e",
+            "f2c403fb-ab30-4e4d-95d1-43705741bd7c"
+          ],
+          "similarity": 0.7602,
+          "action": "delete",
+          "target_id": "f2c403fb-ab30-4e4d-95d1-43705741bd7c",
+          "kept_id": "6f93a6cb-fa8e-43d8-805d-4fd5ffc4c68e",
+          "reason": "Memory B adds no new clinical facts."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "5a725196-37c0-4709-a2ff-6cf04ef3783b",
+            "71b9189a-1013-4711-b4b3-9f8c385fbb4b"
+          ],
+          "similarity": 0.9513,
+          "action": "delete",
+          "target_id": "71b9189a-1013-4711-b4b3-9f8c385fbb4b",
+          "kept_id": "5a725196-37c0-4709-a2ff-6cf04ef3783b",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-018",
+          "pair": [
+            "365c6a64-c001-40df-b5eb-c5bf130dd80a",
+            "46a5f4e2-1c2f-497f-8179-bf981ce4bf64"
+          ],
+          "similarity": 0.926,
+          "action": "delete",
+          "target_id": "46a5f4e2-1c2f-497f-8179-bf981ce4bf64",
+          "kept_id": "365c6a64-c001-40df-b5eb-c5bf130dd80a",
+          "reason": "Memory B adds no new clinical facts compared to Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "1e851d8a-2b5a-4b0c-bcef-bba8ffefc622",
+            "c7330ef5-9c0d-40a6-80c0-0162137e0dfd"
+          ],
+          "similarity": 0.9474,
+          "action": "delete",
+          "target_id": "c7330ef5-9c0d-40a6-80c0-0162137e0dfd",
+          "kept_id": "1e851d8a-2b5a-4b0c-bcef-bba8ffefc622",
+          "reason": "Memory B duplicates the exact clinical facts of Memory A."
+        },
+        {
+          "case_id": "CASE-019",
+          "pair": [
+            "e40a82c7-1cd3-4a8e-a145-c6aa6e7dbc84",
+            "eee64c7b-94aa-4f6e-80d1-16f65950777a"
+          ],
+          "similarity": 0.8175,
+          "action": "delete",
+          "target_id": "eee64c7b-94aa-4f6e-80d1-16f65950777a",
+          "kept_id": "e40a82c7-1cd3-4a8e-a145-c6aa6e7dbc84",
+          "reason": "Memory B duplicates identical clinical facts already in Memory A."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "9f6e4f82-5b5e-42b6-a9e4-204d9f5d2321",
+            "c012e737-4257-4a14-96c9-28046ee2774e"
+          ],
+          "similarity": 0.8715,
+          "action": "delete",
+          "target_id": "c012e737-4257-4a14-96c9-28046ee2774e",
+          "kept_id": "9f6e4f82-5b5e-42b6-a9e4-204d9f5d2321",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        },
+        {
+          "case_id": "CASE-020",
+          "pair": [
+            "726422b6-c620-40d3-9d4a-9759e514900b",
+            "5503cb65-7476-45a3-9186-e5a35e2222b2"
+          ],
+          "similarity": 0.9347,
+          "action": "delete",
+          "target_id": "5503cb65-7476-45a3-9186-e5a35e2222b2",
+          "kept_id": "726422b6-c620-40d3-9d4a-9759e514900b",
+          "reason": "Memory B contains identical clinical facts to Memory A."
+        }
+      ]
+    }
+  ]
+}

@@ -182,6 +182,25 @@ class ChromaSharedMemory(SharedMemoryInterface):
         )
         return record
 
+    def add_record(self, record: MemoryRecord) -> MemoryRecord:
+        """Persist a pre-built MemoryRecord directly, preserving tier, compressed, and parent_ids."""
+        embedding = self.embedding_provider.embed_text(record.content)
+        collection = self._collections[record.tier]
+        collection.add(
+            ids=[record.memory_id],
+            embeddings=[embedding],
+            documents=[record.content],
+            metadatas=[self._record_to_chroma_metadata(record)],
+        )
+        logger.debug(
+            "Added pre-built record %s into tier=%s (compressed=%s, parents=%d)",
+            record.memory_id,
+            record.tier.value,
+            record.compressed,
+            len(record.parent_ids),
+        )
+        return record
+
     def retrieve_memories(self, query: MemoryQuery) -> list[MemoryRecord]:
         target_tiers = list(dict.fromkeys(query.tiers))
         if not query.include_archived and MemoryTier.ARCHIVED in target_tiers:
@@ -247,6 +266,18 @@ class ChromaSharedMemory(SharedMemoryInterface):
                 target_role=query.requester,
                 token_budget=4096,
             )
+
+        # Increment per-requester read counts for TRUSTED results only
+        req_key = query.requester.value
+        for rec in safe_candidates:
+            if rec.tier == MemoryTier.TRUSTED:
+                counts = dict(rec.metadata.get("read_counts", {}))
+                counts[req_key] = int(counts.get(req_key, 0)) + 1
+                rec.metadata["read_counts"] = counts
+                self._collections[MemoryTier.TRUSTED].update(
+                    ids=[rec.memory_id],
+                    metadatas=[self._record_to_chroma_metadata(rec)],
+                )
 
         return safe_candidates
 
